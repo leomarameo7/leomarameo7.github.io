@@ -2,6 +2,16 @@
 title: "Science Communication"
 ---
 
+### Interactive apps
+
+#### [Shiny app:]{.event-type} Beavers in Swiss streams (demonstration)
+
+A small [Shiny](https://shiny.posit.co/) app that maps 180 Swiss beaver sites and shows, site by site, estimates from a Bayesian spatial model. Dissolved organic carbon uses real data from the public [`beavers_DOC`](https://github.com/leomarameo7/beavers_DOC) repository. **The species richness and nitrogen layers are simulated and are not research results**: they are there to show what such a tool could look like. The app was built with AI assistance.
+
+[{{< fa map-location-dot >}} Open the app](apps/beaver-demo/index.html){.btn .btn-primary .btn-sm role="button"} (it runs R in your browser, so the first load can take a minute)
+
+------------------------------------------------------------------------
+
 ### Oral presentations, workshops, conferences and symposiums
 
 Presentations I have given or am about to give, and workshops, conferences and symposiums I have organised or taken part in during my academic career, most recent first. Slides, posters and course materials are shared openly whenever I am free to do so.
