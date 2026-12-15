@@ -316,6 +316,10 @@ ui <- page_navbar(
     .ref-list li { margin-bottom: .45rem; }
     .bslib-value-box .value-box-title { font-size: .85rem; }
     .bslib-value-box .value-box-value { font-size: 1.7rem; }
+    /* tabs and language stay visible: the page body is only one screen tall (fill
+       layout for the map), so position: sticky would scroll away; pin the bar instead */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; }
+    body.bslib-page-fill { padding-top: 56px !important; }  /* bslib sets padding: 0 */
     #map { height: 100%; min-height: 400px; }
     .map-legend { background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 6px;
                   font-size: .8rem; line-height: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
