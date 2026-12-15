@@ -70,11 +70,12 @@ source("game.R")  # photos, "The beaver's game" text and logic
 SITES <- D$effects$plants[, c("site", "lat", "lon", "area15_ha", "area05_ha")]
 
 VARS <- data.frame(
-  key   = c("plants", "dragonflies", "invertebrates", "fish", "amphibians",
-            "waterbirds", "bats", "nitrate", "phosphate", "doc"),
-  icon  = c("seedling", "bug", "worm", "fish", "frog", "dove", "bat",  # "bat": custom SVG below
+  key   = c("plants", "trees", "dragonflies", "invertebrates", "ept", "fish", "rheofish",
+            "amphibians", "pioneers", "waterbirds", "bats", "nitrate", "phosphate", "doc"),
+  icon  = c("seedling", "tree", "bug", "worm", "mosquito", "fish", "fish-fins",
+            "frog", "frog", "dove", "bat",  # "bat": custom SVG below
             "flask", "vial", "droplet"),
-  group = c(rep("bio", 7), rep("nut", 3)))
+  group = c(rep("bio", 11), rep("nut", 3)))
 ICON <- setNames(VARS$icon, VARS$key)
 
 # Font Awesome's free set has no bat, so bats get a hand-drawn SVG silhouette. It is
@@ -85,27 +86,27 @@ LANGS <- c("English" = "en", "Français" = "fr", "Deutsch" = "de", "Italiano" = 
 
 # ---- Translations -------------------------------------------------------------
 LAB <- list(
-  en = c(plants = "Aquatic plants", dragonflies = "Dragonflies", invertebrates = "Aquatic invertebrates",
+  en = c(plants = "Aquatic plants", trees = "Riparian trees", ept = "Mayflies, stoneflies & caddisflies", rheofish = "Flow-loving fish (trout, grayling)", pioneers = "Pioneer amphibians (e.g. yellow-bellied toad)", dragonflies = "Dragonflies", invertebrates = "Aquatic invertebrates",
          fish = "Fish & crayfish", amphibians = "Amphibians", waterbirds = "Waterbirds",
          bats = "Bat activity", nitrate = "Nitrate", phosphate = "Phosphate", doc = "Dissolved organic carbon"),
-  fr = c(plants = "Plantes aquatiques", dragonflies = "Libellules", invertebrates = "Invertébrés aquatiques",
+  fr = c(plants = "Plantes aquatiques", trees = "Arbres riverains", ept = "Éphémères, plécoptères et trichoptères", rheofish = "Poissons d'eau courante (truite, ombre)", pioneers = "Amphibiens pionniers (p. ex. sonneur à ventre jaune)", dragonflies = "Libellules", invertebrates = "Invertébrés aquatiques",
          fish = "Poissons et écrevisses", amphibians = "Amphibiens", waterbirds = "Oiseaux d'eau",
          bats = "Activité des chauves-souris", nitrate = "Nitrate", phosphate = "Phosphate",
          doc = "Carbone organique dissous"),
-  de = c(plants = "Wasserpflanzen", dragonflies = "Libellen", invertebrates = "Wasserwirbellose",
+  de = c(plants = "Wasserpflanzen", trees = "Ufergehölze", ept = "Eintags-, Stein- und Köcherfliegen", rheofish = "Strömungsliebende Fische (Forelle, Äsche)", pioneers = "Pionier-Amphibien (z. B. Gelbbauchunke)", dragonflies = "Libellen", invertebrates = "Wasserwirbellose",
          fish = "Fische und Krebse", amphibians = "Amphibien", waterbirds = "Wasservögel",
          bats = "Fledermausaktivität", nitrate = "Nitrat", phosphate = "Phosphat",
          doc = "Gelöster organischer Kohlenstoff"),
-  it = c(plants = "Piante acquatiche", dragonflies = "Libellule", invertebrates = "Invertebrati acquatici",
+  it = c(plants = "Piante acquatiche", trees = "Alberi ripariali", ept = "Efemerotteri, plecotteri e tricotteri", rheofish = "Pesci d'acqua corrente (trota, temolo)", pioneers = "Anfibi pionieri (es. ululone dal ventre giallo)", dragonflies = "Libellule", invertebrates = "Invertebrati acquatici",
          fish = "Pesci e gamberi", amphibians = "Anfibi", waterbirds = "Uccelli acquatici",
          bats = "Attività dei pipistrelli", nitrate = "Nitrato", phosphate = "Fosfato",
          doc = "Carbonio organico disciolto"))
 
 MEASURE <- list(
-  en = c(bio = "species per 100 m reach", bats = "bat passes per night", nut = "concentration in the stream"),
-  fr = c(bio = "espèces par tronçon de 100 m", bats = "passages de chauves-souris par nuit", nut = "concentration dans le cours d'eau"),
-  de = c(bio = "Arten pro 100-m-Abschnitt", bats = "Fledermausdurchflüge pro Nacht", nut = "Konzentration im Bach"),
-  it = c(bio = "specie per tratto di 100 m", bats = "passaggi di pipistrelli per notte", nut = "concentrazione nel corso d'acqua"))
+  en = c(bio = "species per 100 m reach", bats = "bat passes per night", trees = "live trees per 100 m reach", nut = "concentration in the stream"),
+  fr = c(bio = "espèces par tronçon de 100 m", bats = "passages de chauves-souris par nuit", trees = "arbres vivants par tronçon de 100 m", nut = "concentration dans le cours d'eau"),
+  de = c(bio = "Arten pro 100-m-Abschnitt", bats = "Fledermausdurchflüge pro Nacht", trees = "lebende Bäume pro 100-m-Abschnitt", nut = "Konzentration im Bach"),
+  it = c(bio = "specie per tratto di 100 m", bats = "passaggi di pipistrelli per notte", trees = "alberi vivi per tratto di 100 m", nut = "concentrazione nel corso d'acqua"))
 
 TX <- list(
   en = list(
@@ -114,7 +115,7 @@ TX <- list(
     biodiversity = "Biodiversity", nutrients = "Nutrients",
     warning = "The values on this map are derived from effect sizes reported in published scientific studies.", warn_link = "Click here to check the references.",
     vb_median = "Median change across floodplains", vb_up = "Floodplains with a likely increase",
-    vb_down = "Floodplains with a likely decrease", vb_prob = "probability ≥ 95%",
+    vb_down = "Floodplains with a likely decrease", vb_prob = "probability ≥ 95%", unclear = "floodplains without a clear effect",
     of = "of", legend = "% change<br>beaver vs control",
     map_help = "Each circle is a floodplain where beavers could build dams; its size shows the potential beaver wetland and its colour the estimated change in the beaver reach compared with a control reach. Zoom in to see the modelled flooded area (blue outlines).",
     popup_fp = "Site", popup_area15 = "Potential wetland (1.5 m dams)", popup_area05 = "Flooded at 0.5 m dams",
@@ -126,7 +127,7 @@ TX <- list(
     biodiversity = "Biodiversité", nutrients = "Nutriments",
     warning = "Les valeurs de cette carte sont dérivées d'effets rapportés dans des études scientifiques publiées.", warn_link = "Cliquez ici pour consulter les références.",
     vb_median = "Variation médiane", vb_up = "Plaines avec hausse probable",
-    vb_down = "Plaines avec baisse probable", vb_prob = "probabilité ≥ 95 %",
+    vb_down = "Plaines avec baisse probable", vb_prob = "probabilité ≥ 95 %", unclear = "plaines sans effet net",
     of = "sur", legend = "% de variation<br>castor vs témoin",
     map_help = "Chaque cercle est une plaine alluviale où le castor pourrait construire des barrages ; sa taille indique la zone humide potentielle et sa couleur la variation estimée dans le tronçon à castor par rapport à un tronçon témoin. Zoomez pour voir la surface inondée modélisée (contours bleus).",
     popup_fp = "Site", popup_area15 = "Zone humide potentielle (barrages de 1,5 m)", popup_area05 = "Inondé avec des barrages de 0,5 m",
@@ -138,7 +139,7 @@ TX <- list(
     biodiversity = "Biodiversität", nutrients = "Nährstoffe",
     warning = "Die Werte auf dieser Karte beruhen auf Effektstärken aus publizierten wissenschaftlichen Studien.", warn_link = "Hier klicken, um die Literatur zu prüfen.",
     vb_median = "Mittlere Veränderung (Median)", vb_up = "Auen mit wahrscheinlicher Zunahme",
-    vb_down = "Auen mit wahrscheinlicher Abnahme", vb_prob = "Wahrscheinlichkeit ≥ 95 %",
+    vb_down = "Auen mit wahrscheinlicher Abnahme", vb_prob = "Wahrscheinlichkeit ≥ 95 %", unclear = "Auen ohne klaren Effekt",
     of = "von", legend = "% Veränderung<br>Biber vs Kontrolle",
     map_help = "Jeder Kreis ist eine Aue, in der Biber Dämme bauen könnten; die Grösse zeigt die potenzielle Biberaue, die Farbe die geschätzte Veränderung in der Revierstrecke gegenüber einer Kontrollstrecke. Hineinzoomen zeigt die modellierte Überflutungsfläche (blaue Umrisse).",
     popup_fp = "Standort", popup_area15 = "Potenzielle Biberaue (1,5-m-Dämme)", popup_area05 = "Überflutet bei 0,5-m-Dämmen",
@@ -150,7 +151,7 @@ TX <- list(
     biodiversity = "Biodiversità", nutrients = "Nutrienti",
     warning = "I valori di questa mappa derivano da effetti riportati in studi scientifici pubblicati.", warn_link = "Clicca qui per consultare la bibliografia.",
     vb_median = "Variazione mediana", vb_up = "Pianure con aumento probabile",
-    vb_down = "Pianure con diminuzione probabile", vb_prob = "probabilità ≥ 95%",
+    vb_down = "Pianure con diminuzione probabile", vb_prob = "probabilità ≥ 95%", unclear = "pianure senza un effetto chiaro",
     of = "su", legend = "% di variazione<br>castoro vs controllo",
     map_help = "Ogni cerchio è una pianura alluvionale dove il castoro potrebbe costruire dighe; la dimensione indica la zona umida potenziale e il colore la variazione stimata nel tratto con il castoro rispetto a un tratto di controllo. Ingrandisci per vedere l'area allagata modellata (contorni blu).",
     popup_fp = "Sito", popup_area15 = "Zona umida potenziale (dighe di 1,5 m)", popup_area05 = "Allagata con dighe di 0,5 m",
@@ -160,10 +161,10 @@ TX <- list(
 # ---- Model tab text (with MathJax) ------------------------------------------------
 EQ <- "
 $$\\log \\mu_{ij} = \\alpha + f(\\mathbf{s}_j) + u_j + B_{ij}\\,\\delta_j,\\qquad
-\\delta_j = \\beta_0 + \\beta_A A_j + \\beta_S S_j + \\beta_E E_j$$
+\\delta_j = \\beta_0 + \\beta_A A_j + \\beta_S S_j + \\beta_E E_j + \\varepsilon_j$$
 $$y_{ij} \\sim \\mathrm{NegBinomial}(\\mu_{ij}, \\phi)\\ \\text{(@COUNTS@)},\\qquad
 y_{ij} \\sim \\mathrm{LogNormal}(\\log \\mu_{ij}, \\sigma)\\ \\text{(@CONCS@)}$$
-$$u_j \\sim \\mathrm{Normal}(0, \\tau),\\qquad f \\sim \\mathrm{GP}\\!\\left(0,\\ \\sigma_f^2 \\exp\\!\\left(-\\tfrac{\\lVert \\mathbf{s}-\\mathbf{s}'\\rVert^2}{2\\ell^2}\\right)\\right),\\qquad
+$$u_j \\sim \\mathrm{Normal}(0, \\tau),\\quad \\varepsilon_j \\sim \\mathrm{Normal}(0, \\sigma_\\delta),\\qquad f \\sim \\mathrm{GP}\\!\\left(0,\\ \\sigma_f^2 \\exp\\!\\left(-\\tfrac{\\lVert \\mathbf{s}-\\mathbf{s}'\\rVert^2}{2\\ell^2}\\right)\\right),\\qquad
 \\Delta_j = 100\\,\\left(e^{\\delta_j} - 1\\right)\\%$$"
 
 EQ_LAB <- list(en = c("counts", "concentrations"), fr = c("comptages", "concentrations"),
@@ -173,13 +174,14 @@ eq_for <- function(lang) sub("@CONCS@", EQ_LAB[[lang]][2], sub("@COUNTS@", EQ_LA
 PRIORS <- "
 $$\\alpha \\sim \\mathrm{Normal}(\\log y_0,\\ 1),\\quad \\beta_0 \\sim \\mathrm{Normal}(m_{\\text{lit}},\\ s_{\\text{lit}}),\\quad
 \\beta_A, \\beta_S, \\beta_E \\sim \\mathrm{Normal}(0,\\ 0.25)$$
-$$\\tau \\sim \\mathrm{Exp}(3),\\quad \\sigma_f \\sim \\mathrm{Exp}(3),\\quad \\ell \\sim \\mathrm{InvGamma}(4,\\ 2),\\quad
+$$\\tau \\sim \\mathrm{Exp}(3),\\quad \\sigma_\\delta \\sim \\mathrm{Exp}(2),\\quad \\sigma_f \\sim \\mathrm{Exp}(3),\\quad \\ell \\sim \\mathrm{InvGamma}(4,\\ 2),\\quad
 1/\\sqrt{\\phi} \\sim \\mathrm{Normal}^{+}(0,\\ 0.5),\\quad \\sigma \\sim \\mathrm{Exp}(2)$$"
 
 MODEL_TXT <- list(
   en = list(
     h_what = "What is real, what is simulated",
     what = "The 250 floodplains are a random sample of the Biber-Auenmodell (Dennis et al. 2023, 2024): reaches where beavers are likely to build dams, and the area their ponds would flood behind 0.5 m and 1.5 m dams. All responses are synthetic. For each variable I simulated a control reach and a beaver reach per floodplain, using effect sizes from the literature (table below), then fitted the model to these simulated data. The map therefore shows what such an analysis could look like, not real results.",
+    h_win = "Winners and losers", win = "Beavers do not raise biodiversity everywhere, or for every group. A dam turns flowing water into still water, opens the canopy and floods the banks. Still-water species gain (aquatic plants, dragonflies, amphibians, waterbirds), but flowing-water specialists lose: mayflies, stoneflies and caddisflies (−72% richness in a meta-analysis, Hoffman et al. 2026) and flow-loving fish such as trout and grayling, whose movement dams can block and whose spawning gravel silts up (Kemp et al. 2012). Pioneer amphibians of bare, temporary pools are rarer in beaver ponds (Dalbeck et al. 2020), and riparian trees are felled or drowned (Stringer & Gaywood 2016). Effects also differ between sites: in the model, \\(\\varepsilon_j\\) gives each floodplain its own beaver effect (spread \\(\\sigma_\\delta\\)), so on the map some floodplains show no clear effect, or the opposite one. Each reach is surveyed twice, which separates survey noise from real differences between sites. The species pool of a whole stream usually still grows, because beaver reaches add new habitats next to the flowing ones (Tinner 2024; Willby et al. 2018).",
     h_model = "Model", model = "For reach \\(i\\) (control \\(B_{ij}=0\\) or beaver \\(B_{ij}=1\\)) in floodplain \\(j\\):",
     terms = "\\(A_j\\): size of the potential beaver wetland (log area at 1.5 m dams); \\(S_j\\): share of it already flooded by 0.5 m dams (how readily the floodplain wets); \\(E_j\\): elongation of the wetland (narrow strip vs compact basin). All three are standardised and come from the floodplain model. \\(f\\) is a spatial Gaussian process over the floodplain coordinates \\(\\mathbf{s}_j\\), approximated with 100 Hilbert-space basis functions (Riutort-Mayol et al. 2023); \\(u_j\\) is a floodplain effect shared by the two reaches. \\(\\Delta_j\\) is the beaver effect shown on the map.",
     h_priors = "Priors", priors = "\\(y_0\\) is a typical value in a control reach. The prior on the average beaver effect \\(\\beta_0\\) is centred on the literature value \\(m_{\\text{lit}}\\) (table). The three modifiers start neutral, centred on zero.",
@@ -192,6 +194,7 @@ MODEL_TXT <- list(
   fr = list(
     h_what = "Ce qui est réel, ce qui est simulé",
     what = "Les 250 plaines alluviales sont un échantillon aléatoire du modèle Castor-plaines alluviales (Dennis et al. 2023, 2024) : des tronçons où le castor construirait probablement des barrages, et la surface que ses étangs inonderaient derrière des barrages de 0,5 m et 1,5 m. Toutes les réponses sont synthétiques. Pour chaque variable, j'ai simulé un tronçon témoin et un tronçon à castor par plaine, avec des effets tirés de la littérature (tableau ci-dessous), puis ajusté le modèle à ces données simulées. La carte montre donc à quoi pourrait ressembler une telle analyse, pas des résultats réels.",
+    h_win = "Gagnants et perdants", win = "Le castor n'augmente pas la biodiversité partout, ni pour tous les groupes. Un barrage transforme l'eau courante en eau calme, ouvre la canopée et inonde les berges. Les espèces d'eau calme y gagnent (plantes aquatiques, libellules, amphibiens, oiseaux d'eau), mais les spécialistes des eaux courantes y perdent : éphémères, plécoptères et trichoptères (−72 % de richesse dans une méta-analyse, Hoffman et al. 2026) et poissons d'eau courante comme la truite et l'ombre, dont les barrages peuvent bloquer les déplacements et colmater les frayères (Kemp et al. 2012). Les amphibiens pionniers des mares nues et temporaires sont plus rares dans les étangs de castor (Dalbeck et al. 2020), et les arbres riverains sont abattus ou noyés (Stringer & Gaywood 2016). Les effets varient aussi d'un site à l'autre : dans le modèle, \\(\\varepsilon_j\\) donne à chaque plaine son propre effet du castor (dispersion \\(\\sigma_\\delta\\)) ; sur la carte, certaines plaines n'ont donc pas d'effet net, voire l'effet inverse. Chaque tronçon est relevé deux fois, ce qui sépare le bruit de relevé des vraies différences entre sites. Le pool d'espèces d'un cours d'eau entier augmente en général quand même, car les tronçons à castor ajoutent de nouveaux habitats à côté des tronçons courants (Tinner 2024 ; Willby et al. 2018).",
     h_model = "Modèle", model = "Pour le tronçon \\(i\\) (témoin \\(B_{ij}=0\\) ou castor \\(B_{ij}=1\\)) de la plaine \\(j\\) :",
     terms = "\\(A_j\\) : taille de la zone humide potentielle (log de la surface avec des barrages de 1,5 m) ; \\(S_j\\) : part déjà inondée avec des barrages de 0,5 m (facilité d'inondation) ; \\(E_j\\) : allongement de la zone humide (bande étroite ou bassin compact). Les trois sont standardisés et proviennent du modèle de plaines alluviales. \\(f\\) est un processus gaussien spatial sur les coordonnées \\(\\mathbf{s}_j\\), approché par 100 fonctions de base (Riutort-Mayol et al. 2023) ; \\(u_j\\) est un effet de plaine commun aux deux tronçons. \\(\\Delta_j\\) est l'effet du castor affiché sur la carte.",
     h_priors = "Lois a priori", priors = "\\(y_0\\) est une valeur typique dans un tronçon témoin. La loi a priori de l'effet moyen du castor \\(\\beta_0\\) est centrée sur la valeur de la littérature \\(m_{\\text{lit}}\\) (tableau). Les trois modificateurs partent neutres, centrés sur zéro.",
@@ -204,6 +207,7 @@ MODEL_TXT <- list(
   de = list(
     h_what = "Was ist real, was ist simuliert",
     what = "Die 250 Auen sind eine Zufallsstichprobe aus dem Biber-Auenmodell (Dennis et al. 2023, 2024): Abschnitte, an denen Biber wahrscheinlich Dämme bauen, und die Fläche, die ihre Teiche hinter 0,5 m und 1,5 m hohen Dämmen überfluten würden. Alle Antwortgrössen sind synthetisch. Für jede Variable habe ich pro Aue eine Kontroll- und eine Revierstrecke simuliert, mit Effektstärken aus der Literatur (Tabelle unten), und das Modell an diese simulierten Daten angepasst. Die Karte zeigt also, wie eine solche Analyse aussehen könnte, nicht reale Ergebnisse.",
+    h_win = "Gewinner und Verlierer", win = "Biber erhöhen die Biodiversität nicht überall und nicht für jede Gruppe. Ein Damm macht aus fliessendem Wasser stehendes, lichtet das Kronendach und überflutet die Ufer. Arten stehender Gewässer gewinnen (Wasserpflanzen, Libellen, Amphibien, Wasservögel), Fliessgewässer-Spezialisten verlieren: Eintags-, Stein- und Köcherfliegen (−72 % Artenzahl in einer Meta-Analyse, Hoffman et al. 2026) und strömungsliebende Fische wie Forelle und Äsche, deren Wanderung Dämme blockieren und deren Laichkies verschlammen kann (Kemp et al. 2012). Pionier-Amphibien kahler, temporärer Tümpel sind in Biberteichen seltener (Dalbeck et al. 2020), und Ufergehölze werden gefällt oder ertränkt (Stringer & Gaywood 2016). Die Effekte unterscheiden sich auch zwischen Standorten: Im Modell gibt \\(\\varepsilon_j\\) jeder Aue ihren eigenen Bibereffekt (Streuung \\(\\sigma_\\delta\\)); auf der Karte zeigen manche Auen daher keinen klaren oder sogar den umgekehrten Effekt. Jede Strecke wird zweimal aufgenommen, was Aufnahmerauschen von echten Unterschieden zwischen Standorten trennt. Der Artenpool eines ganzen Bachs wächst meist trotzdem, weil Revierstrecken neue Lebensräume neben den fliessenden schaffen (Tinner 2024; Willby et al. 2018).",
     h_model = "Modell", model = "Für Strecke \\(i\\) (Kontrolle \\(B_{ij}=0\\) oder Revier \\(B_{ij}=1\\)) in Aue \\(j\\):",
     terms = "\\(A_j\\): Grösse der potenziellen Biberaue (log Fläche bei 1,5-m-Dämmen); \\(S_j\\): Anteil, der schon bei 0,5-m-Dämmen überflutet ist (wie leicht die Aue vernässt); \\(E_j\\): Langgestrecktheit der Aue (schmales Band oder kompaktes Becken). Alle drei sind standardisiert und stammen aus dem Auenmodell. \\(f\\) ist ein räumlicher Gauss-Prozess über die Koordinaten \\(\\mathbf{s}_j\\), angenähert mit 100 Basisfunktionen (Riutort-Mayol et al. 2023); \\(u_j\\) ist ein Aueneffekt, den beide Strecken teilen. \\(\\Delta_j\\) ist der Bibereffekt auf der Karte.",
     h_priors = "Priors", priors = "\\(y_0\\) ist ein typischer Wert in einer Kontrollstrecke. Der Prior für den mittleren Bibereffekt \\(\\beta_0\\) ist auf den Literaturwert \\(m_{\\text{lit}}\\) zentriert (Tabelle). Die drei Modifikatoren starten neutral, zentriert auf null.",
@@ -216,6 +220,7 @@ MODEL_TXT <- list(
   it = list(
     h_what = "Che cosa è reale, che cosa è simulato",
     what = "Le 250 pianure alluvionali sono un campione casuale del modello golene del castoro (Dennis et al. 2023, 2024): tratti dove il castoro costruirebbe probabilmente dighe, e l'area che i suoi stagni allagherebbero dietro dighe di 0,5 m e 1,5 m. Tutte le risposte sono sintetiche. Per ogni variabile ho simulato un tratto di controllo e un tratto con il castoro per pianura, con effetti tratti dalla letteratura (tabella sotto), poi ho adattato il modello a questi dati simulati. La mappa mostra quindi come potrebbe apparire un'analisi del genere, non risultati reali.",
+    h_win = "Vincitori e perdenti", win = "Il castoro non aumenta la biodiversità ovunque, né per ogni gruppo. Una diga trasforma l'acqua corrente in acqua ferma, apre la chioma e allaga le rive. Le specie d'acqua ferma ne traggono vantaggio (piante acquatiche, libellule, anfibi, uccelli acquatici), ma gli specialisti delle acque correnti perdono: efemerotteri, plecotteri e tricotteri (−72% di ricchezza in una meta-analisi, Hoffman et al. 2026) e pesci d'acqua corrente come trota e temolo, i cui spostamenti le dighe possono bloccare e la cui ghiaia di frega può colmatarsi (Kemp et al. 2012). Gli anfibi pionieri delle pozze nude e temporanee sono più rari negli stagni di castoro (Dalbeck et al. 2020) e gli alberi ripariali vengono abbattuti o annegati (Stringer & Gaywood 2016). Gli effetti cambiano anche da un sito all'altro: nel modello, \\(\\varepsilon_j\\) dà a ogni pianura il proprio effetto del castoro (dispersione \\(\\sigma_\\delta\\)), quindi sulla mappa alcune pianure non mostrano un effetto chiaro, o mostrano quello opposto. Ogni tratto è rilevato due volte, il che separa il rumore di rilevamento dalle vere differenze tra siti. Il pool di specie di un intero corso d'acqua di solito cresce comunque, perché i tratti con il castoro aggiungono nuovi habitat accanto a quelli correnti (Tinner 2024; Willby et al. 2018).",
     h_model = "Modello", model = "Per il tratto \\(i\\) (controllo \\(B_{ij}=0\\) o castoro \\(B_{ij}=1\\)) nella pianura \\(j\\):",
     terms = "\\(A_j\\): dimensione della zona umida potenziale (log dell'area con dighe di 1,5 m); \\(S_j\\): quota già allagata con dighe di 0,5 m (facilità di allagamento); \\(E_j\\): allungamento della zona umida (striscia stretta o bacino compatto). Tutti e tre sono standardizzati e provengono dal modello delle golene. \\(f\\) è un processo gaussiano spaziale sulle coordinate \\(\\mathbf{s}_j\\), approssimato con 100 funzioni di base (Riutort-Mayol et al. 2023); \\(u_j\\) è un effetto della pianura comune ai due tratti. \\(\\Delta_j\\) è l'effetto del castoro mostrato sulla mappa.",
     h_priors = "Prior", priors = "\\(y_0\\) è un valore tipico in un tratto di controllo. Il prior dell'effetto medio del castoro \\(\\beta_0\\) è centrato sul valore della letteratura \\(m_{\\text{lit}}\\) (tabella). I tre modificatori partono neutri, centrati sullo zero.",
@@ -230,13 +235,17 @@ MODEL_TXT <- list(
 # mods: sign of beta_A, beta_S, beta_E used in the simulation (+, -, 0)
 HYP <- data.frame(
   key = VARS$key,
-  factor = c("3.1", "2.3", "1.1 (n.s.)", "2.1", "1.2", "1.5", "1.6", "0.8", "1.0", "1.2"),
-  mods = c("A+  S+  E−", "A+  S+", "A−", "A+  S−", "A+  S+", "A+  E−", "A+", "A−  S−", "0", "A+"),
+  factor = c("3.1", "0.7", "2.3", "1.1 (n.s.)", "0.28", "2.1", "0.8", "1.2", "0.6", "1.5", "1.6", "0.8", "1.0", "1.2"),
+  mods = c("A+  S+  E−", "A−", "A+  S+", "A−", "A−  S−", "A+  S−", "A−", "A+  S+", "S−", "A+  E−", "A+", "A−  S−", "0", "A+"),
   src = c("Minnig et al. 2024; Law et al. 2017; Willby et al. 2018; Wright et al. 2002",
+          "Stringer & Gaywood 2016 (aspen lost near ponds); d'Epagnier 2023 (woody biomass declines); Rosell & Campbell-Palmer 2022",
           "Minnig et al. 2024",
           "Minnig et al. 2024; Tinner 2024 (stream-wide taxa ×2); Washko et al. 2022; Hoffman et al. 2026",
+          "Hoffman et al. 2026 (−72% EPT richness); Washko et al. 2022 (lotic reaches richer in 8 of 15 studies)",
           "Minnig et al. 2024; Kemp et al. 2012; Ecke et al. 2017",
+          "Kemp et al. 2012 (dams block movement, silt up spawning gravel); Ecke et al. 2017; Brazier et al. 2021",
           "Minnig et al. 2024; Dalbeck & Weinberg 2009; Dalbeck et al. 2007, 2020",
+          "Dalbeck et al. 2020 (pioneer species under-represented in beaver ponds)",
           "Nummi & Holopainen 2014; Stringer & Gaywood 2016",
           "Moser et al. 2025; Ciechanowski et al. 2011",
           "Berger 2023 (Swiss: −28% in summer); Brazier et al. 2021; Puttock et al. 2017; Lazar et al. 2015; Dewey et al. 2022",
@@ -424,7 +433,7 @@ server <- function(input, output, session) {
   output$map_help <- renderUI(tags$small(tx()$map_help))
   output$measure <- renderUI({
     k <- input$var
-    m <- MEASURE[[lang()]][[if (k == "bats") "bats" else VARS$group[VARS$key == k]]]
+    m <- MEASURE[[lang()]][[if (k %in% c("bats", "trees")) k else VARS$group[VARS$key == k]]]
     tags$small(class = "text-muted", tags$em(m))
   })
 
@@ -439,8 +448,10 @@ server <- function(input, output, session) {
     showcase_layout = "top right", p(sub))
   output$vb_median <- renderUI({
     x <- current()
-    vb(tx()$vb_median, sprintf("%+.0f %%", median(x$effect)), LAB[[lang()]][[input$var]],
-       if (median(x$effect) >= 0) "success" else "primary")
+    unclear <- sum(x$p_increase > .05 & x$p_increase < .95)
+    vb(tx()$vb_median, sprintf("%+.0f %%", median(x$effect)),
+       tagList(LAB[[lang()]][[input$var]], tags$br(), tags$small(sprintf("%d %s", unclear, tx()$unclear))),
+       if (median(x$effect) >= 0) "success" else "danger")
   })
   output$vb_up <- renderUI(vb(tx()$vb_up, sprintf("%d %s %d", sum(current()$p_increase >= .95), tx()$of, D$n_sites),
                               tx()$vb_prob, "light"))
@@ -472,6 +483,7 @@ server <- function(input, output, session) {
     withMathJax(
       photo_fig("dam_gluetsch", l, "photo-side"),
       h4(m$h_what), p(m$what),
+      h4(m$h_win), p(m$win),
       h4(m$h_model), p(m$model), HTML(eq_for(l)), p(m$terms),
       h4(m$h_priors), HTML(PRIORS), p(m$priors),
       h4(m$h_table),
@@ -486,9 +498,9 @@ server <- function(input, output, session) {
   output$fit_note <- renderUI(tags$small(MODEL_TXT[[lang()]]$fit))
   output$coef_plot <- renderPlot({
     cf <- D$coefs[[input$var]]
-    labs <- c(beta0 = "β0", beta_A = "β_A", beta_S = "β_S", beta_E = "β_E")
+    labs <- c(beta0 = "β0", beta_A = "β_A", beta_S = "β_S", beta_E = "β_E", sigma_delta = "σ_δ")
     y <- rev(seq_len(nrow(cf)))
-    pl <- cf$prior_mean - 1.645 * cf$prior_sd; pu <- cf$prior_mean + 1.645 * cf$prior_sd
+    pl <- cf$prior_lower; pu <- cf$prior_upper
     par(mar = c(4, 5, 1, 1), las = 1)
     plot(NA, xlim = range(pl, pu, cf$lower, cf$upper, cf$truth), ylim = c(0.5, nrow(cf) + 0.5),
          yaxt = "n", xlab = "log scale", ylab = "")
@@ -613,12 +625,16 @@ server <- function(input, output, session) {
     water <- area * 1e4 * r$dam / 2          # mean pond depth = half the dam height
     eff <- vapply(VARS$key, function(k) { e <- D$effects[[k]]; e$effect[e$site == s$site] }, numeric(1))
     bio <- eff[VARS$group == "bio"]; nut <- eff[VARS$group == "nut"]
-    pts <- round(100 * r$p + 15 * log10(1 + water) + sum(pmax(bio, 0)) / 20)
+    pts <- round(100 * r$p + 15 * log10(1 + water) + max(0, sum(bio)) / 20)  # net change: losers count
     got <- c(dream = r$p >= 0.9, pool = water >= 2500, green = bio[["plants"]] >= 150,
              clean = nut[["nitrate"]] <= -20, wizard = area >= 5)
     big <- function(x) format(round(x), big.mark = "'", scientific = FALSE)
+    # colour by good or bad, not by sign: fewer species is bad, less nitrate/phosphate is good, DOC is neutral
+    effect_col <- function(k, v) if (k == "doc") "#6c757d" else
+      if ((v < 0) != (k %in% c("nitrate", "phosphate"))) "#c0392b" else "#1b6b5f"
     rows <- function(x) lapply(names(sort(x, decreasing = TRUE)), function(k) div(class = "mini-effect",
-      tags$span(var_icon(k), " ", LAB[[l]][[k]]), tags$b(sprintf("%+.0f %%", x[[k]]))))
+      tags$span(var_icon(k), " ", LAB[[l]][[k]]),
+      tags$b(style = paste0("color: ", effect_col(k, x[[k]])), sprintf("%+.0f %%", x[[k]]))))
     tagList(top, card(class = "result-card",
       card_header(tags$b("🌿 ", g$benefits, " · ", s$site)),
       card_body(
@@ -631,7 +647,8 @@ server <- function(input, output, session) {
           div(class = "benefit", div(class = "lbl", "🌡️ ", g$cool), div(class = "big", "−2.3 °C"), div(class = "small", g$cool_v)),
           div(class = "benefit", div(class = "lbl", "🌊 ", g$flood), div(class = "big", "−30 %"), div(class = "small", g$flood_v))),
         layout_columns(col_widths = c(4, 4, 4), class = "mt-3",
-          div(tags$h6(g$bio, tags$small(class = "text-muted", paste0(" (", g$est, ")"))), rows(bio)),
+          div(tags$h6(g$bio, tags$small(class = "text-muted", paste0(" (", g$est, ")"))), rows(bio),
+              tags$p(class = "small text-muted mt-2", g$losers)),
           div(tags$h6(g$nut, tags$small(class = "text-muted", paste0(" (", g$est, ")"))), rows(nut),
               div(class = "mt-3 text-center", div(class = "small text-muted", g$points), div(class = "points", pts)),
               if (any(got)) div(class = "text-center", tags$small(class = "text-muted", g$badges), tags$br(),
