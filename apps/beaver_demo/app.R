@@ -113,7 +113,7 @@ TX <- list(
     popup_change = "Estimated change", popup_ci = "90% interval", popup_p = "Probability of an increase",
     source = "Source code", synthetic = "synthetic data"),
   fr = list(
-    title = "Effets du castor en Suisse", tab_map = "Carte", tab_model = "Modèle", tab_refs = "Références",
+    title = "Beaver's effects in Switzerland", tab_map = "Carte", tab_model = "Modèle", tab_refs = "Références",
     language = "Langue", choose = "Qu'est-ce qui change avec le castor ?",
     biodiversity = "Biodiversité", nutrients = "Nutriments",
     warning = "Les valeurs de cette carte sont dérivées d'effets rapportés dans des études scientifiques publiées.", warn_link = "Cliquez ici pour consulter les références.",
@@ -125,7 +125,7 @@ TX <- list(
     popup_change = "Variation estimée", popup_ci = "Intervalle à 90 %", popup_p = "Probabilité d'une hausse",
     source = "Code source", synthetic = "données synthétiques"),
   de = list(
-    title = "Auswirkungen des Bibers in der Schweiz", tab_map = "Karte", tab_model = "Modell", tab_refs = "Literatur",
+    title = "Beaver's effects in Switzerland", tab_map = "Karte", tab_model = "Modell", tab_refs = "Literatur",
     language = "Sprache", choose = "Was verändert sich mit dem Biber?",
     biodiversity = "Biodiversität", nutrients = "Nährstoffe",
     warning = "Die Werte auf dieser Karte beruhen auf Effektstärken aus publizierten wissenschaftlichen Studien.", warn_link = "Hier klicken, um die Literatur zu prüfen.",
@@ -137,7 +137,7 @@ TX <- list(
     popup_change = "Geschätzte Veränderung", popup_ci = "90-%-Intervall", popup_p = "Wahrscheinlichkeit einer Zunahme",
     source = "Quellcode", synthetic = "synthetische Daten"),
   it = list(
-    title = "Effetti del castoro in Svizzera", tab_map = "Mappa", tab_model = "Modello", tab_refs = "Bibliografia",
+    title = "Beaver's effects in Switzerland", tab_map = "Mappa", tab_model = "Modello", tab_refs = "Bibliografia",
     language = "Lingua", choose = "Che cosa cambia con il castoro?",
     biodiversity = "Biodiversità", nutrients = "Nutrienti",
     warning = "I valori di questa mappa derivano da effetti riportati in studi scientifici pubblicati.", warn_link = "Clicca qui per consultare la bibliografia.",
