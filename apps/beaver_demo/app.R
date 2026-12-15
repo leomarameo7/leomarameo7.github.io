@@ -65,6 +65,9 @@ D <- readRDS("data.rds")  # loaded once at app level, shared by all sessions
 `%||%` <- function(a, b) if (is.null(a)) b else a
 # app-level cache for bindCache(), shared by all sessions (shinylive sets no default)
 shinyOptions(cache = cachem::cache_mem(max_size = 50 * 1024^2))
+source("game.R")  # photos, "The beaver's game" text and logic
+# floodplains for the game (one row each), built once at app level
+SITES <- D$effects$plants[, c("site", "lat", "lon", "area15_ha", "area05_ha")]
 
 VARS <- data.frame(
   key   = c("plants", "dragonflies", "invertebrates", "fish", "amphibians",
@@ -227,18 +230,18 @@ MODEL_TXT <- list(
 # mods: sign of beta_A, beta_S, beta_E used in the simulation (+, -, 0)
 HYP <- data.frame(
   key = VARS$key,
-  factor = c("3.1", "2.3", "1.1 (n.s.)", "2.1", "1.2", "1.5", "1.6", "0.8", "1.0", "1.15"),
+  factor = c("3.1", "2.3", "1.1 (n.s.)", "2.1", "1.2", "1.5", "1.6", "0.8", "1.0", "1.2"),
   mods = c("A+  S+  E−", "A+  S+", "A−", "A+  S−", "A+  S+", "A+  E−", "A+", "A−  S−", "0", "A+"),
   src = c("Minnig et al. 2024; Law et al. 2017; Willby et al. 2018; Wright et al. 2002",
           "Minnig et al. 2024",
-          "Minnig et al. 2024; Washko et al. 2022; Hoffman et al. 2026",
+          "Minnig et al. 2024; Tinner 2024 (stream-wide taxa ×2); Washko et al. 2022; Hoffman et al. 2026",
           "Minnig et al. 2024; Kemp et al. 2012; Ecke et al. 2017",
           "Minnig et al. 2024; Dalbeck & Weinberg 2009; Dalbeck et al. 2007, 2020",
           "Nummi & Holopainen 2014; Stringer & Gaywood 2016",
           "Moser et al. 2025; Ciechanowski et al. 2011",
-          "Puttock et al. 2017; Lazar et al. 2015; Ecke et al. 2017",
-          "Ecke et al. 2017; Puttock et al. 2017",
-          "Puttock et al. 2017; Ecke et al. 2017; Larsen et al. 2021"))
+          "Berger 2023 (Swiss: −28% in summer); Brazier et al. 2021; Puttock et al. 2017; Lazar et al. 2015; Dewey et al. 2022",
+          "Ecke et al. 2017 (young ponds release P, old ones retain it); Brazier et al. 2021",
+          "Berger 2023 (Swiss: +38% in summer, +10% in winter); Puttock et al. 2017; Ecke et al. 2017; d'Epagnier 2023"))
 
 REFS <- list(
   floodplain = list(
@@ -285,6 +288,28 @@ REFS <- list(
       "Stan Development Team. Stan: a probabilistic programming language; and RStan, the R interface to Stan. <a href='https://mc-stan.org' target='_blank'>mc-stan.org</a>",
       "Riutort-Mayol G, Bürkner P-C, Andersen MR, Solin A, Vehtari A (2023). Practical Hilbert space approximate Bayesian Gaussian processes for probabilistic programming. <i>Statistics and Computing</i> 33: 17. <a href='https://doi.org/10.1007/s11222-022-10167-2' target='_blank'>doi:10.1007/s11222-022-10167-2</a>")))
 
+REFS$theses <- list(
+  en = "Swiss master theses (national beaver research project 2020–2023)",
+  fr = "Mémoires de master suisses (projet national de recherche sur le castor 2020–2023)",
+  de = "Schweizer Masterarbeiten (nationales Biber-Forschungsprojekt 2020–2023)",
+  it = "Tesi di master svizzere (progetto nazionale di ricerca sul castoro 2020–2023)",
+  items = c(
+    "Berger K (2023). Modification and spatial variation of riverine water quality due to beaver damming across Switzerland. MSc thesis, University of Bern. — over 200 Swiss beaver systems: in reaches connected to wetlands, median nitrate −3.56 mg/L and DOC +1.05 mg/L in summer (−0.17 and +0.20 in winter); wetland area, not slope, dam age or volume, set the size of the effect.",
+    "d'Epagnier RF (2023). Beaver impacts on the riverine carbon budget in a study area in Marthalen (CH). MSc thesis, University of Bern. — the Marthalen beaver wetland is a net carbon sink.",
+    "Tinner D (2024). Effect of beaver dams on aquatic invertebrates in Switzerland's lowland streams. MSc thesis, University of Zurich, WSL and Eawag. — local diversity unchanged; the number of taxa in the whole stream doubles with a beaver dam.",
+    "Hürbin AT (2023). The effects of beaver activity on flying arthropod communities. MSc thesis, ETH Zürich, WSL and Eawag. — abundance and richness unchanged, Shannon diversity lower at beaver ponds.",
+    "Holmes J (2023). Influence of beavers (Castor fiber) on two soil ecosystem functions within and between aquatic and terrestrial ecosystems. MSc thesis, University of Zurich and WSL. — decomposition unchanged; higher nitrogen availability in pond sediments."))
+REFS$game <- list(
+  en = "Beaver ecology used in the game", fr = "Écologie du castor utilisée dans le jeu",
+  de = "Biberökologie im Spiel", it = "Ecologia del castoro usata nel gioco",
+  items = c(
+    "Rosell F, Campbell-Palmer R (2022). <i>Beavers: Ecology, Behaviour, Conservation, and Management</i>. Oxford University Press. — stream gradients (optimum below 3%, colonisation hindered above 10%), dispersal (mean 4.5–5.9 km), foraging 10–30 m from the bank, territory length.",
+    "Dennis M, Angst C, Larsen JR, Larsen A (2024). A spatially explicit model of beaver river-floodplains: understanding drivers and mapping opportunities for restoration. GISRUK 2024 conference paper. — 2931 Swiss dams; channel gradient the strongest predictor (AUC 0.97); land uses scored as opportunity or conflict.",
+    "Fairfax E, Westbrook C (2024). The ecology and evolution of beavers: ecosystem engineers that ameliorate climate change. <i>Annual Review of Ecology, Evolution, and Systematics</i> 55: 323–345. <a href='https://doi.org/10.1146/annurev-ecolsys-102722-122317' target='_blank'>doi:10.1146/annurev-ecolsys-102722-122317</a> — 243 m³ of water per 100 m of stream and 2.4× as much in the ground; summer cooling 2.3 °C (0.3–6 °C); flood flows attenuated by up to 60%.",
+    "Dewey C, Fox PM, Bouskill NJ, Dwivedi D, Nico P, Fendorf S (2022). Beaver dams overshadow climate extremes in controlling riparian hydrology and water quality. <i>Nature Communications</i> 13: 6509. <a href='https://doi.org/10.1038/s41467-022-34022-0' target='_blank'>doi:10.1038/s41467-022-34022-0</a> — a beaver dam raised subsurface nitrate removal by 44.2%."))
+REFS$photos <- list(en = "Photo credits", fr = "Crédits photo", de = "Bildnachweise", it = "Crediti fotografici",
+                    items = photo_credits())
+
 STAN_LOGO <- "https://raw.githubusercontent.com/stan-dev/logos/master/logo_tm.png"
 SOURCE_URL <- "https://github.com/leomarameo7/leomarameo7.github.io/tree/main/apps"
 
@@ -304,6 +329,8 @@ ui <- page_navbar(
     tags$link(rel = "stylesheet", href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"),
     tags$script(src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"),
     tags$script(HTML(LEAFLET_JS)),
+    tags$script(HTML(GAME_JS)),
+    tags$style(HTML(GAME_CSS)),
     tags$style(HTML("
     .var-tiles .shiny-options-group { display: grid; grid-template-columns: 1fr; gap: 4px; }
     .var-tiles .radio { margin: 0; }
@@ -350,7 +377,21 @@ ui <- page_navbar(
       layout_columns(fill = FALSE, uiOutput("vb_median"), uiOutput("vb_up"), uiOutput("vb_down")),
       card(full_screen = TRUE, min_height = "460px",
            card_body(padding = 0, div(id = "map")),
-           card_footer(uiOutput("map_help"))))),
+           card_footer(uiOutput("map_help"))),
+      uiOutput("photos_map"))),
+  nav_panel(
+    title = textOutput("tab_game", inline = TRUE), value = "game", icon = icon("gamepad"),
+    div(class = "container-xl py-3",
+        uiOutput("game_hero"),
+        layout_columns(col_widths = c(5, 7),
+          card(card_header(uiOutput("g_step1")), card_body(padding = 6, div(id = "gmap")),
+               card_footer(uiOutput("g_site_info"),
+                           actionButton("g_random", "Surprise me", icon = icon("dice"), class = "btn-sm btn-outline-secondary mt-1"))),
+          card(card_header(uiOutput("g_step2")), card_body(uiOutput("g_controls")))),
+        div(class = "text-center my-3",
+            actionButton("g_build", "Build the dam!", class = "btn-primary btn-build")),
+        uiOutput("g_result"),
+        uiOutput("g_how"))),
   nav_panel(
     title = textOutput("tab_model", inline = TRUE), value = "model", icon = icon("square-root-variable"),
     div(class = "container-lg py-3", uiOutput("model_text"),
@@ -429,6 +470,7 @@ server <- function(input, output, session) {
       tags$td(var_icon(HYP$key[i]), " ", LAB[[l]][[HYP$key[i]]]),
       tags$td(HYP$factor[i]), tags$td(tags$code(HYP$mods[i])), tags$td(tags$small(HYP$src[i]))))
     withMathJax(
+      photo_fig("dam_gluetsch", l, "photo-side"),
       h4(m$h_what), p(m$what),
       h4(m$h_model), p(m$model), HTML(eq_for(l)), p(m$terms),
       h4(m$h_priors), HTML(PRIORS), p(m$priors),
@@ -471,6 +513,132 @@ server <- function(input, output, session) {
             tags$td(LAB[[lang()]][[dg$key[i]]]), tags$td(dg$divergences[i]),
             tags$td(dg$max_rhat[i]), tags$td(dg$min_ess[i])))))))
   }) |> bindCache(lang())
+
+  # ---- Photos under the map ----
+  output$photos_map <- renderUI({
+    l <- lang()
+    layout_columns(fill = FALSE, class = "mt-3",
+      photo_fig("beaver_swim", l), photo_fig("dam_rubigen", l), photo_fig("gnaw", l), photo_fig("dams_aare", l))
+  }) |> bindCache(lang())
+
+  # ---- The beaver's game ----
+  gt <- reactive(GT[[lang()]])
+  output$tab_game <- renderText(gt()$tab)
+  output$game_hero <- renderUI({
+    g <- gt(); ph <- PHOTOS$thayngen
+    div(class = "game-hero", style = sprintf("background-image: url('%s')", ph$src),
+        div(class = "shade", tags$h2("🦫 ", g$hero), div(class = "aud", g$audience),
+            tags$p(style = "max-width: 660px; margin: 0", g$intro)),
+        div(class = "credit", ph$cap[[lang()]], " · ", tags$a(href = ph$page, target = "_blank", ph$author), ", ", ph$licence))
+  }) |> bindCache(lang())
+  output$g_step1 <- renderUI(tags$b(gt()$step1))
+  output$g_step2 <- renderUI(tags$b(gt()$step2))
+  output$g_how <- renderUI(tags$details(class = "mt-3 mb-4", tags$summary(icon("circle-question"), " ", gt()$how),
+                                        tags$p(class = "small mt-2", HTML(gt()$how_txt))))
+  observe({
+    updateActionButton(session, "g_build", label = paste("🦫", gt()$build))
+    updateActionButton(session, "g_random", label = gt()$random)
+  })
+  # controls are re-drawn when the language changes; they keep their current values
+  output$g_controls <- renderUI({
+    g <- gt()
+    keep <- function(id, default) isolate(input[[id]]) %||% default
+    opts <- function(x) setNames(names(x), unname(x))
+    tagList(
+      sliderInput("g_slope", paste("⛰️", g$slope), 0, 15, keep("g_slope", 1.5), step = 0.5, width = "100%"),
+      radioButtons("g_width", paste("📏", g$width), opts(g$width_ch), keep("g_width", "stream"), inline = TRUE),
+      radioButtons("g_food", paste("🌳", g$food), opts(g$food_ch), keep("g_food", "few"), inline = TRUE),
+      sliderInput("g_dist", paste("🧭", g$dist), 0, 30, keep("g_dist", 3), step = 0.5, width = "100%"),
+      radioButtons("g_land", paste("🚜", g$land), opts(g$land_ch), keep("g_land", "meadow"), inline = TRUE),
+      radioButtons("g_dam", paste("🪵", g$dam), opts(g$dam_ch), keep("g_dam", "0.5"), inline = TRUE))
+  })
+
+  gsite <- reactiveVal(sample(SITES$site, 1))
+  select_site <- function(id, fly) {
+    gsite(id); s <- SITES[SITES$site == id, ]
+    session$sendCustomMessage("game_select", list(site = id, lat = s$lat, lng = s$lon, fly = fly))
+  }
+  # the game map is drawn the first time the tab is opened (a hidden map has no size).
+  # A flag, not once = TRUE: that would also fire, and be used up, while the map tab
+  # is showing at start-up.
+  game_drawn <- reactiveVal(FALSE)
+  observeEvent(input$tabs, {
+    if (input$tabs == "game" && !game_drawn()) {
+      game_drawn(TRUE)
+      session$sendCustomMessage("game_sites", list(site = SITES$site, lat = SITES$lat, lng = SITES$lon))
+      select_site(gsite(), TRUE)
+    }
+  })
+  observeEvent(input$game_pick, select_site(input$game_pick, FALSE))
+  observeEvent(input$g_random, select_site(sample(SITES$site, 1), TRUE))
+  output$g_site_info <- renderUI({
+    s <- SITES[SITES$site == gsite(), ]
+    tags$small(sprintf(gt()$site, s$site, s$area15_ha, s$area05_ha))
+  })
+
+  result <- eventReactive(input$g_build, {
+    req(input$g_slope, input$g_width, input$g_food, input$g_dist, input$g_land, input$g_dam)
+    dam <- as.numeric(input$g_dam)
+    f <- game_factors(input$g_slope, input$g_width, input$g_food, input$g_dist, input$g_land, dam)
+    list(site = SITES[SITES$site == gsite(), ], f = f, p = prod(f), dam = dam, pick = sample(3, 1))
+  })
+  observeEvent(result(), if (result()$p >= 0.75) session$sendCustomMessage("confetti", 1))
+
+  output$g_result <- renderUI({
+    r <- result(); g <- gt(); l <- lang()
+    pct <- round(100 * r$p); win <- r$p >= 0.75
+    col <- if (win) "#1b6b5f" else if (r$p >= 0.5) "#e67e22" else "#c0392b"
+    bar_col <- function(v) if (v >= 0.8) "#2e8b57" else if (v >= 0.5) "#e6a23c" else "#c0392b"
+    bars <- lapply(names(r$f), function(k) div(class = "factor-row", tags$span(g$f[[k]]),
+      div(class = "factor-bar", tags$span(style = sprintf("width: %d%%; background: %s", round(100 * r$f[[k]]), bar_col(r$f[[k]])))),
+      tags$span(sprintf("%d%%", round(100 * r$f[[k]])))))
+    top <- card(class = "result-card", card_body(layout_columns(col_widths = c(3, 9),
+      div(class = "text-center",
+          div(class = "gauge", style = sprintf("background: conic-gradient(%s %d%%, #e9ecef 0)", col, pct),
+              div(class = "inner", style = sprintf("color: %s", col), paste0(pct, "%"))),
+          div(class = "mt-2 small text-muted", g$chance)),
+      div(tags$h3(if (win) g$win[r$pick] else g$lose[r$pick]),
+          tags$p(class = "small text-muted", paste(r$site$site, "·", g$threshold)),
+          tags$h6(g$factors), bars))))
+    if (!win) {
+      weak <- names(sort(r$f))[1:2]; weak <- weak[r$f[weak] < 0.95]
+      return(tagList(top, card(class = "result-card",
+        card_header(tags$b("💡 ", g$tips)),
+        card_body(layout_columns(col_widths = c(8, 4),
+          tagList(tags$ul(lapply(weak, function(k) tags$li(g$tip[[k]]))), tags$p(tags$em(g$again))),
+          photo_fig("gnaw", l))))))
+    }
+    s <- r$site
+    area <- if (r$dam > 1) s$area15_ha else s$area05_ha
+    water <- area * 1e4 * r$dam / 2          # mean pond depth = half the dam height
+    eff <- vapply(VARS$key, function(k) { e <- D$effects[[k]]; e$effect[e$site == s$site] }, numeric(1))
+    bio <- eff[VARS$group == "bio"]; nut <- eff[VARS$group == "nut"]
+    pts <- round(100 * r$p + 15 * log10(1 + water) + sum(pmax(bio, 0)) / 20)
+    got <- c(dream = r$p >= 0.9, pool = water >= 2500, green = bio[["plants"]] >= 150,
+             clean = nut[["nitrate"]] <= -20, wizard = area >= 5)
+    big <- function(x) format(round(x), big.mark = "'", scientific = FALSE)
+    rows <- function(x) lapply(names(sort(x, decreasing = TRUE)), function(k) div(class = "mini-effect",
+      tags$span(var_icon(k), " ", LAB[[l]][[k]]), tags$b(sprintf("%+.0f %%", x[[k]]))))
+    tagList(top, card(class = "result-card",
+      card_header(tags$b("🌿 ", g$benefits, " · ", s$site)),
+      card_body(
+        layout_columns(col_widths = c(3, 3, 3, 3),
+          div(class = "benefit", div(class = "lbl", "💧 ", g$wetland),
+              div(class = "big", sprintf("%.2f ha", area)),
+              if (area < 0.05) div(class = "small text-danger", g$tiny)),
+          div(class = "benefit", div(class = "lbl", "🪣 ", g$water), div(class = "big", paste(big(water), "m³")),
+              div(class = "small", sprintf(g$pools, format(round(water / 2500, 1))))),
+          div(class = "benefit", div(class = "lbl", "🌡️ ", g$cool), div(class = "big", "−2.3 °C"), div(class = "small", g$cool_v)),
+          div(class = "benefit", div(class = "lbl", "🌊 ", g$flood), div(class = "big", "−30 %"), div(class = "small", g$flood_v))),
+        layout_columns(col_widths = c(4, 4, 4), class = "mt-3",
+          div(tags$h6(g$bio, tags$small(class = "text-muted", paste0(" (", g$est, ")"))), rows(bio)),
+          div(tags$h6(g$nut, tags$small(class = "text-muted", paste0(" (", g$est, ")"))), rows(nut),
+              div(class = "mt-3 text-center", div(class = "small text-muted", g$points), div(class = "points", pts)),
+              if (any(got)) div(class = "text-center", tags$small(class = "text-muted", g$badges), tags$br(),
+                lapply(names(got)[got], function(b) tags$span(class = "badge-pill", "🏅 ", g$badge[[b]])))),
+          photo_fig("pond", l)),
+        tags$p(class = "mt-2 mb-0 text-center", tags$em(g$again)))))
+  })
 
   # ---- References tab (cached per language) ----
   output$refs <- renderUI({

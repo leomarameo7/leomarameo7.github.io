@@ -17,6 +17,7 @@ Source code of the [dashboard](https://leomarameo7.github.io/apps/beaver-demo/) 
 | 4 | [`fit_beaver_demo.R`](fit_beaver_demo.R) | Simulates the responses from the literature and fits the Stan model to each one with `rstan`. |
 | 5 | [`build_app_data.R`](build_app_data.R) | Pre-computes everything the app shows into one `data.rds`. |
 | 6 | [`beaver_demo/app.R`](beaver_demo/app.R) | The Shiny app (`bslib`, with the map in Leaflet JavaScript), exported with [shinylive](https://posit-dev.github.io/r-shinylive/) so it runs in the browser. |
+| 7 | [`beaver_demo/game.R`](beaver_demo/game.R) | "The beaver's game": the chance that a beaver settles at a floodplain (arrive × build × stay, each factor from the literature) and, above 75%, the benefits there; also the credited beaver photos from Wikimedia Commons. |
 
 The steps run from the repository root. Steps 1 and 2 need Python with `pyshp` and `pyproj`, and the floodplain data downloaded from [info fauna](https://www.infofauna.ch/de/conservation/2024_modellierung-von-auengebieten-der-schweiz). The export lives in `docs/apps/beaver-demo/`.
 

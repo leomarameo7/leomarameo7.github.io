@@ -47,21 +47,27 @@ beaver <- rep(0:1, each = J)
 # shape (counts) or the lognormal sigma (concentrations).
 responses <- read.csv(text = "
 key,family,baseline,eff,mA,mS,mE,prior_mean,prior_sd,noise
-plants,count,4,1.131,0.15,0.05,-0.05,0.69,0.5,20
+plants,count,4,1.131,0.10,0.05,-0.05,0.69,0.5,20
 dragonflies,count,3,0.833,0.15,0.05,0,0.69,0.5,20
 invertebrates,count,25,-0.05,-0.05,0,0,0,0.3,30
 fish,count,3,0.742,0.05,-0.05,0,0.41,0.5,20
 amphibians,count,1.5,0.182,0.10,0.10,0,0.25,0.4,20
 waterbirds,count,2,0.405,0.15,0,-0.10,0.41,0.4,20
 bats,count,40,0.470,0.05,0,0,0.47,0.3,8
-nitrate,lognormal,3,-0.223,-0.10,-0.05,0,-0.22,0.3,0.3
+nitrate,lognormal,3,-0.223,-0.15,-0.05,0,-0.22,0.3,0.3
 phosphate,lognormal,0.04,0,0,0,0,0,0.3,0.4
-doc,lognormal,4,0.140,0.05,0,0,0.14,0.2,0.25
+doc,lognormal,4,0.182,0.10,0,0,0.18,0.2,0.25
 ", strip.white = TRUE)
 # eff sources: plants log(3.1), dragonflies log(2.3), fish log(2.1), amphibians log(1.2)
 # and invertebrates (x1.1, n.s.) from Minnig et al. 2024; bats log(1.6) from Moser et al.
 # 2025; waterbirds from Nummi & Holopainen 2014; nitrate, phosphate and DOC from
 # Puttock et al. 2017, Lazar et al. 2015 and Ecke et al. 2017.
+# Updated after reading the Swiss theses in full: DOC x1.2 (Berger 2023: +38% in
+# summer, +10% in winter in >200 Swiss beaver systems); the wetland-size modifier is
+# stronger for nitrate and DOC (Berger 2023: wetland area, not slope, dam age or
+# volume, set the extent of nitrate removal and DOC gain); the plant size modifier is
+# weaker (Willby et al. 2018 found no effect of wetland area on plant richness, while
+# Minnig et al. 2024 found a positive effect of pond size).
 
 simulate <- function(r) {
   a <- runif(1, 0, 2 * pi)  # smooth spatial wave in a random direction

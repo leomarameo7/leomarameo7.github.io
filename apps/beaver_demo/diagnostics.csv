@@ -1,11 +1,11 @@
 "key","divergences","max_rhat","min_ess"
-"plants",1,1.005,292
+"plants",0,1.005,541
 "dragonflies",1,1.006,391
 "invertebrates",2,1.005,882
 "fish",0,1.01,330
 "amphibians",0,1.002,924
 "waterbirds",0,1.006,805
 "bats",0,1.006,881
-"nitrate",1,1.001,771
+"nitrate",1,1.006,792
 "phosphate",1,1.006,341
-"doc",0,1.001,827
+"doc",0,1.006,983
