@@ -1,4 +1,4 @@
-# Beavers and Swiss floodplains: demonstration dashboard
+# Beaver's effects in Switzerland: demonstration dashboard
 
 Source code of the [dashboard](https://leomarameo7.github.io/apps/beaver-demo/) on the Learning page. The dashboard is in English, French, German and Italian.
 

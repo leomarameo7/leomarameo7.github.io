@@ -1,4 +1,4 @@
-# Beavers and Swiss floodplains: a demonstration dashboard (shinylive).
+# Beaver's effects in Switzerland: a demonstration dashboard (shinylive).
 # Floodplains: real (Biber-Auenmodell, Dennis et al. 2023). Responses: SYNTHETIC,
 # simulated from published effect sizes and fitted with a Bayesian model in Stan.
 #
@@ -101,7 +101,7 @@ MEASURE <- list(
 
 TX <- list(
   en = list(
-    title = "Beavers & Swiss floodplains", tab_map = "Map", tab_model = "Model", tab_refs = "References",
+    title = "Beaver's effects in Switzerland", tab_map = "Map", tab_model = "Model", tab_refs = "References",
     language = "Language", choose = "What changes with beavers?",
     biodiversity = "Biodiversity", nutrients = "Nutrients",
     warning = "The values on this map are derived from effect sizes reported in published scientific studies.", warn_link = "Click here to check the references.",
@@ -113,7 +113,7 @@ TX <- list(
     popup_change = "Estimated change", popup_ci = "90% interval", popup_p = "Probability of an increase",
     source = "Source code", synthetic = "synthetic data"),
   fr = list(
-    title = "Castors et plaines alluviales suisses", tab_map = "Carte", tab_model = "Modèle", tab_refs = "Références",
+    title = "Effets du castor en Suisse", tab_map = "Carte", tab_model = "Modèle", tab_refs = "Références",
     language = "Langue", choose = "Qu'est-ce qui change avec le castor ?",
     biodiversity = "Biodiversité", nutrients = "Nutriments",
     warning = "Les valeurs de cette carte sont dérivées d'effets rapportés dans des études scientifiques publiées.", warn_link = "Cliquez ici pour consulter les références.",
@@ -125,7 +125,7 @@ TX <- list(
     popup_change = "Variation estimée", popup_ci = "Intervalle à 90 %", popup_p = "Probabilité d'une hausse",
     source = "Code source", synthetic = "données synthétiques"),
   de = list(
-    title = "Biber & Schweizer Auen", tab_map = "Karte", tab_model = "Modell", tab_refs = "Literatur",
+    title = "Auswirkungen des Bibers in der Schweiz", tab_map = "Karte", tab_model = "Modell", tab_refs = "Literatur",
     language = "Sprache", choose = "Was verändert sich mit dem Biber?",
     biodiversity = "Biodiversität", nutrients = "Nährstoffe",
     warning = "Die Werte auf dieser Karte beruhen auf Effektstärken aus publizierten wissenschaftlichen Studien.", warn_link = "Hier klicken, um die Literatur zu prüfen.",
@@ -137,7 +137,7 @@ TX <- list(
     popup_change = "Geschätzte Veränderung", popup_ci = "90-%-Intervall", popup_p = "Wahrscheinlichkeit einer Zunahme",
     source = "Quellcode", synthetic = "synthetische Daten"),
   it = list(
-    title = "Castori e pianure alluvionali svizzere", tab_map = "Mappa", tab_model = "Modello", tab_refs = "Bibliografia",
+    title = "Effetti del castoro in Svizzera", tab_map = "Mappa", tab_model = "Modello", tab_refs = "Bibliografia",
     language = "Lingua", choose = "Che cosa cambia con il castoro?",
     biodiversity = "Biodiversità", nutrients = "Nutrienti",
     warning = "I valori di questa mappa derivano da effetti riportati in studi scientifici pubblicati.", warn_link = "Clicca qui per consultare la bibliografia.",
@@ -290,7 +290,7 @@ var_choices <- function(lang) {
 
 # ---- UI -------------------------------------------------------------------------
 ui <- page_navbar(
-  id = "tabs", window_title = "Beavers & Swiss floodplains",
+  id = "tabs", window_title = "Beaver's effects in Switzerland",
   title = tags$span(icon("water"), textOutput("title", inline = TRUE)),
   theme = bs_theme(version = 5, primary = "#1b6b5f", base_font = font_collection(
     "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif")),

@@ -24,4 +24,4 @@ description: |
 
 ### Dashboards
 
--   [Beavers and Swiss floodplains (demonstration)](../apps/beaver-demo/index.html) — A small [Shiny](https://shiny.posit.co/) app that maps beaver sites in Switzerland and shows, site by site, how much beaver presence can influence water nutrient loads and biodiversity. It was built with AI assistance and runs R in your browser, so the first load can take a minute. [See the source code](https://github.com/leomarameo7/leomarameo7.github.io/tree/main/apps).
+-   [Beaver's effects in Switzerland](../apps/beaver-demo/index.html) — A small [Shiny](https://shiny.posit.co/) app that maps beaver sites in Switzerland and shows, site by site, how much beaver presence can influence water nutrient loads and biodiversity. It was built with AI assistance and runs R in your browser, so the first load can take a minute. [See the source code](https://github.com/leomarameo7/leomarameo7.github.io/tree/main/apps).
