@@ -7,25 +7,24 @@ ui <- fluidPage(
   titlePanel("Beavers in Swiss streams: a demonstration app"),
   div(class = "alert alert-warning",
       strong("Demonstration only. "),
-      "Dissolved organic carbon uses real, public field data. Species richness and nitrogen ",
-      "are invented (simulated) numbers and say nothing about real beaver effects."),
+      "All sites and all numbers in this app are synthetic (simulated with a random number ",
+      "generator). They are not field data and say nothing about real beaver effects."),
   sidebarLayout(
     sidebarPanel(
       width = 3,
       selectInput("variable", "What changes with beavers?", choices = c(
-        "Dissolved organic carbon (real data)" = "Dissolved organic carbon",
+        "Dissolved organic carbon (SIMULATED)" = "Dissolved organic carbon",
         "Arthropod species (SIMULATED)" = "Arthropod species",
         "Fish species (SIMULATED)" = "Fish species",
         "Plant species (SIMULATED)" = "Plant species",
         "Nitrate nitrogen (SIMULATED)" = "Nitrogen (nitrate)")),
       uiOutput("summary"),
-      helpText("Each dot is a beaver site. Colour shows the estimated change from a Bayesian",
+      helpText("Each dot is a synthetic beaver site. Colour shows the estimated change from a Bayesian",
                "spatial model (Gaussian process over the coordinates). Click a dot for details."),
-      helpText("DOC is downstream minus upstream of the beaver ponds, averaged over seasons.",
-               "Simulated layers mimic beaver reach minus control."),
-      helpText("This is a simplified demonstration model, not the analysis of the research manuscript."),
-      tags$a(href = "https://github.com/leomarameo7/beavers_DOC", target = "_blank",
-             "DOC data and research code")
+      helpText("Each layer mimics a difference between a beaver reach and a control reach."),
+      helpText("This is a demonstration of what such a tool could look like, not a research result."),
+      tags$a(href = "https://github.com/leomarameo7/leomarameo7.github.io/tree/main/apps",
+             target = "_blank", "View the source code of this app")
     ),
     mainPanel(width = 9, uiOutput("flag"), leafletOutput("map", height = 520))
   )
@@ -35,9 +34,8 @@ server <- function(input, output, session) {
   current <- reactive(effects[effects$variable == input$variable, ])
 
   output$flag <- renderUI({
-    real <- current()$data_type[1] == "real"
-    h4(if (real) "Real field data" else "SIMULATED DATA: invented for this demonstration",
-       style = if (real) "color:#2c6e63" else "color:#b00020; font-weight:bold")
+    h4("SIMULATED DATA: invented for this demonstration",
+       style = "color:#b00020; font-weight:bold")
   })
 
   output$summary <- renderUI({
@@ -64,7 +62,7 @@ server <- function(input, output, session) {
         fillColor = pal(shade), fillOpacity = 0.9,
         popup = sprintf(
           "<b>%s</b><br>%s%s<br>Change: %+.2f %s<br>95%% interval: %+.2f to %+.2f<br>Probability of an increase: %.0f%%",
-          x$id, x$variable, ifelse(x$data_type == "real", "", " (SIMULATED)"),
+          x$id, x$variable, " (SIMULATED)",
           x$effect, x$unit, x$lower, x$upper, 100 * x$p_increase)) |>
       addLegend("bottomright", pal = pal, values = c(-limit, limit), title = x$unit[1])
   })
