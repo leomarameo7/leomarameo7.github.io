@@ -65,7 +65,7 @@ website:
               href: notebooks/sample_size_planning/Sample_Size_Planning.qmd
         - section: "Dashboards"
           contents:
-            - text: "Beavers in Swiss streams"
+            - text: "Beavers & Swiss floodplains"
               href: apps/beaver-demo/index.html
 
   page-footer:    

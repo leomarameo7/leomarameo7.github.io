@@ -1,10 +1,25 @@
-# Beavers in Swiss streams: demonstration Shiny app
+# Beavers and Swiss floodplains: demonstration dashboard
 
-Source code of the [demonstration dashboard](https://leomarameo7.github.io/apps/beaver-demo/) on the Learning page.
+Source code of the [dashboard](https://leomarameo7.github.io/apps/beaver-demo/) on the Learning page. The dashboard is in English, French, German and Italian.
 
-**All data are synthetic.** The 180 site locations and all five variables are made up with a random number generator. They are not field data and say nothing about real beaver effects.
+## What is real and what is synthetic
 
-- [`fit_beaver_demo.R`](fit_beaver_demo.R) simulates the sites and variables, fits one Bayesian spatial model per variable with `brms` (a Gaussian process over the coordinates), and writes the site-level estimates to `beaver_demo/effects.csv`. Run it from the repository root.
-- [`beaver_demo/app.R`](beaver_demo/app.R) is the Shiny app: a `leaflet` map coloured by the estimated change at each site.
+- **Real:** 250 floodplains randomly sampled from the Swiss beaver floodplain model, the *Biber-Auenmodell* (Dennis et al. 2023, WSL, [doi:10.55419/wsl:32044](https://doi.org/10.55419/wsl:32044), CC BY 4.0; Dennis et al. 2024, [doi:10.1016/j.gecco.2024.e03304](https://doi.org/10.1016/j.gecco.2024.e03304)). For each floodplain the model gives the area beaver dams would flood at 0.5 m and 1.5 m dam height. The outlines, areas and shapes used here come from it.
+- **Synthetic:** every response (species richness of seven groups, bat activity, nitrate, phosphate, dissolved organic carbon). They are simulated from effect sizes in the literature, mainly the Swiss paired-reach study of Minnig et al. (2024). They are not field measurements.
 
-The published version runs in the browser with [shinylive](https://posit-dev.github.io/r-shinylive/) (R compiled to WebAssembly). Its export lives in `docs/apps/beaver-demo/`.
+## Files
+
+| Step | File | What it does |
+|---|---|---|
+| 1 | [`data_prep/01_floodplain_geometry.py`](data_prep/01_floodplain_geometry.py) | Reads the floodplain shapefiles and computes area, perimeter and centroid of every floodplain. |
+| 2 | [`data_prep/02_sample_sites.py`](data_prep/02_sample_sites.py) | Samples 250 floodplains of at least 1 ha and exports their predictors (`sites.csv`) and simplified outlines (`outlines.csv`). |
+| 3 | [`beaver_floodplain.stan`](beaver_floodplain.stan) | The Bayesian model, written in Stan: paired control/beaver reaches, a beaver effect that depends on the floodplain's features, and a Hilbert-space approximate spatial Gaussian process. |
+| 4 | [`fit_beaver_demo.R`](fit_beaver_demo.R) | Simulates the responses from the literature and fits the Stan model to each one with `rstan`. |
+| 5 | [`build_app_data.R`](build_app_data.R) | Pre-computes everything the app shows into one `data.rds`. |
+| 6 | [`beaver_demo/app.R`](beaver_demo/app.R) | The Shiny app (`bslib`, `leaflet`), exported with [shinylive](https://posit-dev.github.io/r-shinylive/) so it runs in the browser. |
+
+The steps run from the repository root. Steps 1 and 2 need Python with `pyshp` and `pyproj`, and the floodplain data downloaded from [info fauna](https://www.infofauna.ch/de/conservation/2024_modellierung-von-auengebieten-der-schweiz). The export lives in `docs/apps/beaver-demo/`.
+
+## Speed
+
+Following [Posit's tips](https://posit.co/blog/4-tips-to-make-your-shiny-dashboard-faster): everything is pre-computed in `data.rds`, which the app reads once and all sessions share. Popups are vectorised. The map is drawn once and only its markers change (`leafletProxy`). Text pages and the plot are cached with `bindCache()`. Only three packages load in the browser.
