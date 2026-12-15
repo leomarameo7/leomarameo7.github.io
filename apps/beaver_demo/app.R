@@ -69,10 +69,15 @@ shinyOptions(cache = cachem::cache_mem(max_size = 50 * 1024^2))
 VARS <- data.frame(
   key   = c("plants", "dragonflies", "invertebrates", "fish", "amphibians",
             "waterbirds", "bats", "nitrate", "phosphate", "doc"),
-  icon  = c("seedling", "bug", "worm", "fish", "frog", "dove", "moon",
+  icon  = c("seedling", "bug", "worm", "fish", "frog", "dove", "bat",  # "bat": custom SVG below
             "flask", "vial", "droplet"),
   group = c(rep("bio", 7), rep("nut", 3)))
 ICON <- setNames(VARS$icon, VARS$key)
+
+# Font Awesome's free set has no bat, so bats get a hand-drawn SVG silhouette. It is
+# filled with currentColor, so like the other icons it follows the text colour.
+BAT_SVG <- '<svg class="bat-icon" viewBox="0 6 100 37" aria-hidden="true"><path d="M50 20 L46 10 L44 18 C38 16 30 10 18 8 C10 7 4 10 0 16 C6 16 10 19 12 24 C16 21 21 22 24 27 C28 24 33 25 36 30 C40 28 44 30 46 36 L50 42 L54 36 C56 30 60 28 64 30 C67 25 72 24 76 27 C79 22 84 21 88 24 C90 19 94 16 100 16 C96 10 90 7 82 8 C70 10 62 16 56 18 L54 10 Z"/></svg>'
+var_icon <- function(k) if (k == "bats") HTML(BAT_SVG) else icon(ICON[[k]])
 LANGS <- c("English" = "en", "Français" = "fr", "Deutsch" = "de", "Italiano" = "it")
 
 # ---- Translations -------------------------------------------------------------
@@ -285,7 +290,7 @@ SOURCE_URL <- "https://github.com/leomarameo7/leomarameo7.github.io/tree/main/ap
 
 var_choices <- function(lang) {
   lapply(VARS$key, function(k) tags$span(
-    class = paste("var-chip", VARS$group[VARS$key == k]), icon(ICON[[k]]), LAB[[lang]][[k]]))
+    class = paste("var-chip", VARS$group[VARS$key == k]), var_icon(k), LAB[[lang]][[k]]))
 }
 
 # ---- UI -------------------------------------------------------------------------
@@ -320,6 +325,9 @@ ui <- page_navbar(
        layout for the map), so position: sticky would scroll away; pin the bar instead */
     .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; }
     body.bslib-page-fill { padding-top: 56px !important; }  /* bslib sets padding: 0 */
+    .bat-icon { width: 1.25em; height: 1em; fill: currentColor; vertical-align: -0.125em; }
+    .value-box-showcase .bat-icon { width: 4.5rem; height: 3rem; }
+    .var-chip .bat-icon, td .bat-icon, .card-header .bat-icon { width: 1.7em; height: 1.1em; margin-left: -0.2em; }
     #map { height: 100%; min-height: 400px; }
     .map-legend { background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 6px;
                   font-size: .8rem; line-height: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
@@ -386,7 +394,7 @@ server <- function(input, output, session) {
   })
 
   vb <- function(title, value, sub, theme) value_box(
-    title = title, value = value, showcase = icon(ICON[[input$var]]), theme = theme,
+    title = title, value = value, showcase = var_icon(input$var), theme = theme,
     showcase_layout = "top right", p(sub))
   output$vb_median <- renderUI({
     x <- current()
@@ -418,7 +426,7 @@ server <- function(input, output, session) {
   output$model_text <- renderUI({
     m <- MODEL_TXT[[lang()]]; l <- lang()
     rows <- lapply(seq_len(nrow(HYP)), function(i) tags$tr(
-      tags$td(icon(ICON[[HYP$key[i]]]), " ", LAB[[l]][[HYP$key[i]]]),
+      tags$td(var_icon(HYP$key[i]), " ", LAB[[l]][[HYP$key[i]]]),
       tags$td(HYP$factor[i]), tags$td(tags$code(HYP$mods[i])), tags$td(tags$small(HYP$src[i]))))
     withMathJax(
       h4(m$h_what), p(m$what),
@@ -431,7 +439,7 @@ server <- function(input, output, session) {
                  tags$tbody(rows)))
   }) |> bindCache(lang())
   output$fit_header <- renderUI({
-    tagList(icon(ICON[[input$var]]), paste0(" ", MODEL_TXT[[lang()]]$h_fit, ": ", LAB[[lang()]][[input$var]]))
+    tagList(var_icon(input$var), paste0(" ", MODEL_TXT[[lang()]]$h_fit, ": ", LAB[[lang()]][[input$var]]))
   })
   output$fit_note <- renderUI(tags$small(MODEL_TXT[[lang()]]$fit))
   output$coef_plot <- renderPlot({
