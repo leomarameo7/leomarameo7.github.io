@@ -6,12 +6,60 @@
 # - all posterior summaries, colours and outlines are pre-computed in data.rds;
 # - data are read once at app level and shared, nothing heavy runs per session;
 # - popups are built with vectorised sprintf(); the map is drawn once and only its
-#   markers change (leafletProxy);
+#   markers change;
 # - text pages and the coefficient plot are cached with bindCache();
-# - only three packages (shiny, bslib, leaflet) have to load in the browser.
+# - the map uses Leaflet's JavaScript library directly (from a CDN) instead of the R
+#   leaflet package, whose spatial dependencies (sf, terra, raster, sp, s2: ~52 MB)
+#   made the first load in the browser very slow. Only shiny and bslib load.
 library(shiny)
 library(bslib)
-library(leaflet)
+
+LEAFLET_JS <- "
+var bmap, sites, outlines, legend;
+function initMap() {
+  if (bmap || !window.L || !document.getElementById('map')) return;
+  bmap = L.map('map', {preferCanvas: true}).fitBounds([[45.82, 5.95], [47.81, 10.49]]);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    {maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'}).addTo(bmap);
+  sites = L.layerGroup().addTo(bmap);
+  outlines = L.layerGroup();
+  // outlines only when zoomed in: thousands of polygons are not useful at national scale
+  bmap.on('zoomend', function() {
+    if (bmap.getZoom() >= 11) outlines.addTo(bmap); else outlines.remove();
+  });
+  new ResizeObserver(function() { bmap.invalidateSize(); }).observe(document.getElementById('map'));
+  Shiny.setInputValue('map_ready', true);
+}
+document.addEventListener('DOMContentLoaded', function() {
+Shiny.addCustomMessageHandler('map_outlines', function(rings) {
+  initMap();
+  rings.forEach(function(r) {
+    L.polygon(r, {color: '#2f6fb0', weight: 1, fillOpacity: 0.35}).addTo(outlines);
+  });
+});
+Shiny.addCustomMessageHandler('map_sites', function(m) {
+  initMap();
+  sites.clearLayers();
+  for (var i = 0; i < m.lat.length; i++) {
+    L.circleMarker([m.lat[i], m.lng[i]], {radius: m.radius[i], fillColor: m.fill[i],
+      fillOpacity: 0.9, color: '#333', weight: 0.6}).bindPopup(m.popup[i]).addTo(sites);
+  }
+  if (legend) legend.remove();
+  legend = L.control({position: 'bottomright'});
+  legend.onAdd = function() {
+    var d = L.DomUtil.create('div', 'map-legend'), h = '<b>' + m.title + '</b>';
+    for (var j = 0; j < m.stops.color.length; j++)
+      h += '<div><i style=\"background:' + m.stops.color[j] + '\"></i>' + m.stops.value[j] + '</div>';
+    d.innerHTML = h;
+    return d;
+  };
+  legend.addTo(bmap);
+});
+// start the map once Shiny is connected (it may already be)
+if (Shiny.shinyapp && Shiny.shinyapp.isConnected()) initMap();
+else $(document).on('shiny:connected', initMap);
+});
+"
 
 D <- readRDS("data.rds")  # loaded once at app level, shared by all sessions
 `%||%` <- function(a, b) if (is.null(a)) b else a
@@ -247,7 +295,11 @@ ui <- page_navbar(
   theme = bs_theme(version = 5, primary = "#1b6b5f", base_font = font_collection(
     "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif")),
   fillable = "map",
-  header = tags$head(tags$style(HTML("
+  header = tags$head(
+    tags$link(rel = "stylesheet", href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"),
+    tags$script(src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"),
+    tags$script(HTML(LEAFLET_JS)),
+    tags$style(HTML("
     .var-tiles .shiny-options-group { display: grid; grid-template-columns: 1fr; gap: 4px; }
     .var-tiles .radio { margin: 0; }
     .var-tiles input[type=radio] { position: absolute; opacity: 0; }
@@ -264,6 +316,11 @@ ui <- page_navbar(
     .ref-list li { margin-bottom: .45rem; }
     .bslib-value-box .value-box-title { font-size: .85rem; }
     .bslib-value-box .value-box-value { font-size: 1.7rem; }
+    #map { height: 100%; min-height: 400px; }
+    .map-legend { background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 6px;
+                  font-size: .8rem; line-height: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+    .map-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px;
+                    vertical-align: middle; border-radius: 2px; }
     .lang-select { min-width: 130px; margin: 0; }
     .lang-select .form-group { margin-bottom: 0; }
   "))),
@@ -280,7 +337,7 @@ ui <- page_navbar(
       uiOutput("warning"),
       layout_columns(fill = FALSE, uiOutput("vb_median"), uiOutput("vb_up"), uiOutput("vb_down")),
       card(full_screen = TRUE, min_height = "460px",
-           card_body(padding = 0, leafletOutput("map", height = "100%")),
+           card_body(padding = 0, div(id = "map")),
            card_footer(uiOutput("map_help"))))),
   nav_panel(
     title = textOutput("tab_model", inline = TRUE), value = "model", icon = icon("square-root-variable"),
@@ -337,35 +394,20 @@ server <- function(input, output, session) {
   output$vb_down <- renderUI(vb(tx()$vb_down, sprintf("%d %s %d", sum(current()$p_increase <= .05), tx()$of, D$n_sites),
                                 tx()$vb_prob, "light"))
 
-  # the map is drawn once; only markers and legend change afterwards
-  output$map <- renderLeaflet({
-    leaflet(options = leafletOptions(preferCanvas = TRUE)) |>
-      addProviderTiles("Esri.WorldGrayCanvas") |>
-      fitBounds(5.95, 45.82, 10.49, 47.81) |>
-      addPolygons(lng = D$outlines$lng, lat = D$outlines$lat, group = "outlines",
-                  color = "#2f6fb0", weight = 1, fillOpacity = 0.35, smoothFactor = 0.5) |>
-      groupOptions("outlines", zoomLevels = 11:18)
-  })
-  # markers are added only once the map exists (proxy calls sent earlier are lost)
-  map_ready <- reactiveVal(FALSE)
-  observeEvent(input$map_zoom, map_ready(TRUE), once = TRUE)
+  # the map (JavaScript, see LEAFLET_JS) is drawn once in the browser; the outlines are
+  # sent once, then only the markers and legend change
+  observeEvent(input$map_ready, session$sendCustomMessage("map_outlines", D$outlines), once = TRUE)
   observe({
-    req(map_ready())
+    req(input$map_ready)
     x <- current(); t <- tx(); k <- input$var
     popup <- sprintf(
-      "<b>%s</b><br>%s: %.1f ha<br>%s: %.1f ha<hr style='margin:4px 0'><b>%s</b><br>%s: %+.0f %%<br>%s: %+.0f to %+.0f %%<br>%s: %.0f %%",
+      "<b>%s</b><br>%s: %.1f ha<br>%s: %.1f ha<hr style='margin:4px 0'><b>%s</b><br>%s: %+.0f %%<br>%s: %+.0f – %+.0f %%<br>%s: %.0f %%",
       x$site, t$popup_area15, x$area15_ha, t$popup_area05, x$area05_ha,
       LAB[[lang()]][[k]], t$popup_change, x$effect,
       t$popup_ci, x$lower, x$upper, t$popup_p, 100 * x$p_increase)
-    lim <- D$limits[[k]]
-    leafletProxy("map") |> clearGroup("sites") |> clearControls() |>
-      addCircleMarkers(lng = x$lon, lat = x$lat, radius = x$radius, group = "sites",
-                       fillColor = x$fill, fillOpacity = 0.9, color = "#333", weight = 0.6,
-                       popup = popup) |>
-      # reversed palette + reversed labels: largest increase at the top of the legend
-      addLegend("bottomright", pal = colorNumeric("BrBG", c(-lim, lim), reverse = TRUE),
-                values = c(-lim, lim), title = HTML(t$legend), opacity = 0.9,
-                labFormat = labelFormat(transform = function(v) sort(v, decreasing = TRUE)))
+    session$sendCustomMessage("map_sites", list(
+      lat = x$lat, lng = x$lon, radius = round(x$radius, 1), fill = x$fill, popup = popup,
+      title = t$legend, stops = D$legend[[k]]))
   })
 
   # ---- Model tab (cached per language) ----

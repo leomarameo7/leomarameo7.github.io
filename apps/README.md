@@ -16,10 +16,12 @@ Source code of the [dashboard](https://leomarameo7.github.io/apps/beaver-demo/) 
 | 3 | [`beaver_floodplain.stan`](beaver_floodplain.stan) | The Bayesian model, written in Stan: paired control/beaver reaches, a beaver effect that depends on the floodplain's features, and a Hilbert-space approximate spatial Gaussian process. |
 | 4 | [`fit_beaver_demo.R`](fit_beaver_demo.R) | Simulates the responses from the literature and fits the Stan model to each one with `rstan`. |
 | 5 | [`build_app_data.R`](build_app_data.R) | Pre-computes everything the app shows into one `data.rds`. |
-| 6 | [`beaver_demo/app.R`](beaver_demo/app.R) | The Shiny app (`bslib`, `leaflet`), exported with [shinylive](https://posit-dev.github.io/r-shinylive/) so it runs in the browser. |
+| 6 | [`beaver_demo/app.R`](beaver_demo/app.R) | The Shiny app (`bslib`, with the map in Leaflet JavaScript), exported with [shinylive](https://posit-dev.github.io/r-shinylive/) so it runs in the browser. |
 
 The steps run from the repository root. Steps 1 and 2 need Python with `pyshp` and `pyproj`, and the floodplain data downloaded from [info fauna](https://www.infofauna.ch/de/conservation/2024_modellierung-von-auengebieten-der-schweiz). The export lives in `docs/apps/beaver-demo/`.
 
 ## Speed
 
-Following [Posit's tips](https://posit.co/blog/4-tips-to-make-your-shiny-dashboard-faster): everything is pre-computed in `data.rds`, which the app reads once and all sessions share. Popups are vectorised. The map is drawn once and only its markers change (`leafletProxy`). Text pages and the plot are cached with `bindCache()`. Only three packages load in the browser.
+Following [Posit's tips](https://posit.co/blog/4-tips-to-make-your-shiny-dashboard-faster): everything is pre-computed in `data.rds`, which the app reads once and all sessions share. Popups are vectorised. The map is drawn once and only its markers change. Text pages and the plot are cached with `bindCache()`.
+
+The biggest gain: the map is drawn with Leaflet's JavaScript library directly, not the R `leaflet` package. In the browser, R `leaflet` pulls in spatial packages the app never uses (`sf`, `terra`, `raster`, `sp`, `s2`), about 52 MB, which made the first load very slow. Now only `shiny` and `bslib` load.
