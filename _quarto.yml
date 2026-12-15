@@ -63,6 +63,10 @@ website:
               href: notebooks/measurement_error/Measurement_error_simulations.qmd
             - text: "Sample Size Planning"
               href: notebooks/sample_size_planning/Sample_Size_Planning.qmd
+        - section: "Dashboards"
+          contents:
+            - text: "Beavers in Swiss streams"
+              href: apps/beaver-demo/index.html
 
   page-footer:    
     background: light

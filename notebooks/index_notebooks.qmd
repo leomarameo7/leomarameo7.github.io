@@ -21,3 +21,7 @@ description: |
 -   [Priors](priors/Visualize_priors.qmd) — I visualize a handful of commonly used priors (Gamma, Exponential, Half-Cauchy, and more) so I can build some intuition about what they imply before I use them.
 -   [Measurement Error](measurement_error/Measurement_error_simulations.qmd) — I use `brms` to simulate how measurement error in a predictor and/or an outcome distorts a simple regression's coefficients.
 -   [Sample Size Planning](sample_size_planning/Sample_Size_Planning.qmd) — I simulate an ecological dataset at increasing sample sizes to show you, concretely, how the number of observations you collect shapes the power and precision of a simple linear `brms` model.
+
+### Dashboards
+
+-   [Beavers in Swiss streams (demonstration)](../apps/beaver-demo/index.html) — A small [Shiny](https://shiny.posit.co/) app that maps 180 Swiss beaver sites and shows, site by site, estimates from a Bayesian spatial model. Dissolved organic carbon uses real data from the public [`beavers_DOC`](https://github.com/leomarameo7/beavers_DOC) repository. **The species richness and nitrogen layers are simulated and are not research results**: they are there to show what such a tool could look like. The app was built with AI assistance, and it runs R in your browser, so the first load can take a minute.

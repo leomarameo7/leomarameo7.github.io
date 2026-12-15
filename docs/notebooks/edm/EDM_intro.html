@@ -1,23 +1,20 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.7.31">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
 <meta name="author" content="Leonardo Capitani">
 <meta name="dcterms.date" content="2026-07-22">
+
 <title>Empirical Dynamic Modelling: an introduction – Leonardo Capitani</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -82,6 +79,7 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
+
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
@@ -97,16 +95,17 @@ div.csl-indent {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-8ef56b68f8fa1e9d2ba328e99e439f80.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-3c1dff8a7e2a91cb6b7cd0086e555aa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-50440a21528d21961e9ef070ace95bab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-3c1dff8a7e2a91cb6b7cd0086e555aa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4c28432bc65b5f3d5aba005f083cb4b3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4a6b3a4ccd991974bc58339e44827426.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4c28432bc65b5f3d5aba005f083cb4b3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -132,7 +131,12 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -143,7 +147,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -158,7 +162,9 @@ window.Quarto = {
   typesetMath
 };
 </script>
+
 </head>
+
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -324,7 +330,9 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Leonardo Capitani</span>
@@ -336,7 +344,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
@@ -375,12 +383,14 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-</div> <!-- /navcollapse -->
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -388,11 +398,15 @@ window.Quarto = {
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/index_notebooks.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">All notebooks</span></a>
@@ -406,15 +420,15 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/registered_reports/Registered_Reports.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Registered Reports: what are they?</span></a>
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -423,8 +437,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/edm/EDM_intro.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Empirical Dynamic Modelling: intro</span></a>
@@ -434,6 +448,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/edm/CCM_example.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Convergent Cross Mapping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/bifurcation/bifurcation_diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bifurcation diagrams</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -449,7 +469,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
@@ -458,8 +478,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/priors/Visualize_priors.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Priors</span></a>
@@ -478,23 +498,40 @@ window.Quarto = {
   </div>
 </li>
       </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Dashboards</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../apps/beaver-demo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Beavers in Swiss streams</span></a>
+  </div>
 </li>
+      </ul>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#why-not-just-fit-a-regression" id="toc-why-not-just-fit-a-regression" class="nav-link active" data-scroll-target="#why-not-just-fit-a-regression">Why not just fit a regression?</a></li>
+  <li><a href="#why-not-just-fit-a-regression" id="toc-why-not-just-fit-a-regression" class="nav-link active" data-scroll-target="#why-not-just-fit-a-regression">Why not just fit a regression?</a></li>
   <li><a href="#the-core-idea-rebuilding-an-attractor-from-one-time-series" id="toc-the-core-idea-rebuilding-an-attractor-from-one-time-series" class="nav-link" data-scroll-target="#the-core-idea-rebuilding-an-attractor-from-one-time-series">The core idea: rebuilding an attractor from one time series</a></li>
-  <li>
-<a href="#step-1-simplex-projection-forecasting-by-analogy" id="toc-step-1-simplex-projection-forecasting-by-analogy" class="nav-link" data-scroll-target="#step-1-simplex-projection-forecasting-by-analogy">Step 1 — Simplex projection: forecasting by analogy</a>
+  <li><a href="#step-1-simplex-projection-forecasting-by-analogy" id="toc-step-1-simplex-projection-forecasting-by-analogy" class="nav-link" data-scroll-target="#step-1-simplex-projection-forecasting-by-analogy">Step 1 — Simplex projection: forecasting by analogy</a>
   <ul class="collapse">
-<li><a href="#picking-e" id="toc-picking-e" class="nav-link" data-scroll-target="#picking-e">Picking <span class="math inline">\(E\)</span></a></li>
-  </ul>
-</li>
+  <li><a href="#picking-e" id="toc-picking-e" class="nav-link" data-scroll-target="#picking-e">Picking <span class="math inline">\(E\)</span></a></li>
+  </ul></li>
   <li><a href="#is-it-chaos-or-is-it-just-noise" id="toc-is-it-chaos-or-is-it-just-noise" class="nav-link" data-scroll-target="#is-it-chaos-or-is-it-just-noise">Is it chaos, or is it just noise?</a></li>
   <li><a href="#step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system" id="toc-step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system" class="nav-link" data-scroll-target="#step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system">Step 2 — S-map: does the “rulebook” change with the state of the system?</a></li>
   <li><a href="#trying-it-on-a-real-population" id="toc-trying-it-on-a-real-population" class="nav-link" data-scroll-target="#trying-it-on-a-real-population">Trying it on a real population</a></li>
@@ -502,10 +539,15 @@ window.Quarto = {
   <li><a href="#step-4-multiview-embedding-letting-the-data-pick-the-best-variables" id="toc-step-4-multiview-embedding-letting-the-data-pick-the-best-variables" class="nav-link" data-scroll-target="#step-4-multiview-embedding-letting-the-data-pick-the-best-variables">Step 4 — Multiview embedding: letting the data pick the best variables</a></li>
   <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home">Take-home</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
-  </ul></nav>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/edm/EDM_intro.html">Ecological Modelling</a></li><li class="breadcrumb-item"><a href="../../notebooks/edm/EDM_intro.html">Empirical Dynamic Modelling: intro</a></li></ol></nav><div class="quarto-title">
+<main class="content column-body" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/edm/EDM_intro.html">Ecological Modelling</a></li><li class="breadcrumb-item"><a href="../../notebooks/edm/EDM_intro.html">Empirical Dynamic Modelling: intro</a></li></ol></nav>
+<div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Empirical Dynamic Modelling: an introduction</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
@@ -530,7 +572,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">August 28, 2026</p>
+      <p class="date-modified">December 15, 2026</p>
     </div>
   </div>
     
@@ -538,12 +580,18 @@ window.Quarto = {
   
 
 
-</header><div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">rEDM</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</header>
+
+
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rEDM)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<section id="why-not-just-fit-a-regression" class="level2"><h2 class="anchored" data-anchor-id="why-not-just-fit-a-regression">Why not just fit a regression?</h2>
+<section id="why-not-just-fit-a-regression" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-just-fit-a-regression">Why not just fit a regression?</h2>
 <p>You’ve got a population time series and you want to know what drives it. The reflex move is a regression, or maybe an ARIMA model. Here’s the problem with that:</p>
 <ul>
 <li>Regression assumes a <strong>fixed</strong> relationship: a 1-unit change in <span class="math inline">\(X\)</span> always buys you the same change in <span class="math inline">\(Y\)</span>.</li>
@@ -551,27 +599,28 @@ window.Quarto = {
 <li>This gives you “mirage correlations” — correlations between two variables that appear, vanish, and reverse over time, even though the two variables are genuinely causally linked the whole time <span class="citation" data-cites="chang_empirical_2017">(<a href="#ref-chang_empirical_2017" role="doc-biblioref">Chang <em>et al.</em> 2017</a>)</span>.</li>
 </ul>
 <p><strong>Q: So what do I do instead?</strong> A: You stop trying to write down the equations, and instead let the data reconstruct the dynamics for you. That’s Empirical Dynamic Modelling (EDM) — a non-parametric, nonlinear alternative to regression, built for exactly this kind of system <span class="citation" data-cites="chang_empirical_2017">(<a href="#ref-chang_empirical_2017" role="doc-biblioref">Chang <em>et al.</em> 2017</a>)</span>.</p>
-</section><section id="the-core-idea-rebuilding-an-attractor-from-one-time-series" class="level2"><h2 class="anchored" data-anchor-id="the-core-idea-rebuilding-an-attractor-from-one-time-series">The core idea: rebuilding an attractor from one time series</h2>
+</section>
+<section id="the-core-idea-rebuilding-an-attractor-from-one-time-series" class="level2">
+<h2 class="anchored" data-anchor-id="the-core-idea-rebuilding-an-attractor-from-one-time-series">The core idea: rebuilding an attractor from one time series</h2>
 <p>Here’s the counterintuitive part.</p>
 <ul>
 <li>Say you only measured <em>one</em> species in a multi-species food web. Surely you’ve lost all the information about the other species?</li>
 <li>Not quite: if that species interacts with the rest of the system, its own trajectory carries a “shadow” of everything it interacts with.</li>
-<li>
-<strong>Takens’ theorem</strong> says you can recover that shadow using nothing but lagged copies of your one time series.</li>
+<li><strong>Takens’ theorem</strong> says you can recover that shadow using nothing but lagged copies of your one time series.</li>
 </ul>
 <p><strong>Q: How, mechanically?</strong> A: You build an embedding — a vector of <span class="math inline">\(E\)</span> lagged values of your series:</p>
 <p><span class="math display">\[
 \vec{x}_t = (x_t,\ x_{t-\tau},\ x_{t-2\tau},\ \dots,\ x_{t-(E-1)\tau})
 \]</span></p>
 <ul>
-<li>
-<span class="math inline">\(E\)</span> = the <strong>embedding dimension</strong> — how many lags you use.</li>
-<li>
-<span class="math inline">\(\tau\)</span> = the <strong>time delay</strong> between lags (I’ll use <span class="math inline">\(\tau=1\)</span> throughout, one time step).</li>
+<li><span class="math inline">\(E\)</span> = the <strong>embedding dimension</strong> — how many lags you use.</li>
+<li><span class="math inline">\(\tau\)</span> = the <strong>time delay</strong> between lags (I’ll use <span class="math inline">\(\tau=1\)</span> throughout, one time step).</li>
 <li>Plot these vectors in <span class="math inline">\(E\)</span>-dimensional space and you get a “shadow manifold” — a reconstruction of the system’s attractor that shares its essential shape (topology) with the real thing.</li>
 </ul>
 <p>You never see the real attractor. You don’t need to: the shadow is enough to forecast from.</p>
-</section><section id="step-1-simplex-projection-forecasting-by-analogy" class="level2"><h2 class="anchored" data-anchor-id="step-1-simplex-projection-forecasting-by-analogy">Step 1 — Simplex projection: forecasting by analogy</h2>
+</section>
+<section id="step-1-simplex-projection-forecasting-by-analogy" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-simplex-projection-forecasting-by-analogy">Step 1 — Simplex projection: forecasting by analogy</h2>
 <p>The simplest EDM forecasting method is <strong>Simplex projection</strong>, and the logic is just “find what happened last time things looked like this”:</p>
 <ul>
 <li>Embed the series into <span class="math inline">\(E\)</span> dimensions.</li>
@@ -580,114 +629,134 @@ window.Quarto = {
 </ul>
 <p>That’s it — no equations, no parameters to fit, just pattern-matching in the reconstructed state space.</p>
 <p><strong>Q: What counts as a good population model to try this on?</strong> A: A chaotic one. Robert May showed back in 1976 that ridiculously simple population models (like a discrete logistic map) can produce dynamics so complex they look like noise — but they aren’t. I’ll use <code>TentMap</code>, a textbook chaotic map bundled with <code>rEDM</code>, as a stand-in for a “simple but chaotic” single-species population.</p>
-<section id="picking-e" class="level3"><h3 class="anchored" data-anchor-id="picking-e">Picking <span class="math inline">\(E\)</span>
-</h3>
+<section id="picking-e" class="level3">
+<h3 class="anchored" data-anchor-id="picking-e">Picking <span class="math inline">\(E\)</span></h3>
 <p>I don’t get to pick <span class="math inline">\(E\)</span> by intuition — I let forecast skill tell me. I split the series into a <strong>library</strong> (used to search for neighbours) and a <strong>prediction</strong> set (held out, forecasted), then try a range of <span class="math inline">\(E\)</span> values:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lib_range</span>  <span class="op">&lt;-</span> <span class="st">"1 100"</span></span>
-<span><span class="va">pred_range</span> <span class="op">&lt;-</span> <span class="st">"201 500"</span></span>
-<span></span>
-<span><span class="va">E_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/EmbedDimension.html">EmbedDimension</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">TentMap</span>, lib <span class="op">=</span> <span class="va">lib_range</span>, pred <span class="op">=</span> <span class="va">pred_range</span>,</span>
-<span>  columns <span class="op">=</span> <span class="st">"TentMap"</span>, target <span class="op">=</span> <span class="st">"TentMap"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">E_test</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">E</span>, y <span class="op">=</span> <span class="va">rho</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#1B7837"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"#1B7837"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Embedding dimension (E)"</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">rho</span><span class="op">~</span><span class="st">"(forecast skill)"</span><span class="op">)</span>,</span>
-<span>       title <span class="op">=</span> <span class="st">"Simplex forecast skill across embedding dimensions"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>lib_range  <span class="ot">&lt;-</span> <span class="st">"1 100"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pred_range <span class="ot">&lt;-</span> <span class="st">"201 500"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>E_test <span class="ot">&lt;-</span> <span class="fu">EmbedDimension</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> TentMap, <span class="at">lib =</span> lib_range, <span class="at">pred =</span> pred_range,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">columns =</span> <span class="st">"TentMap"</span>, <span class="at">target =</span> <span class="st">"TentMap"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>E_test <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> E, <span class="at">y =</span> rho)) <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#1B7837"</span>) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">"#1B7837"</span>) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Embedding dimension (E)"</span>, <span class="at">y =</span> <span class="fu">expression</span>(rho<span class="sc">~</span><span class="st">"(forecast skill)"</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Simplex forecast skill across embedding dimensions"</span>) <span class="sc">+</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="EDM_intro_files/figure-html/embed_dimension-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="EDM_intro_files/figure-html/embed_dimension-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">best_E</span> <span class="op">&lt;-</span> <span class="va">E_test</span><span class="op">$</span><span class="va">E</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">E_test</span><span class="op">$</span><span class="va">rho</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="va">best_E</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>best_E <span class="ot">&lt;-</span> E_test<span class="sc">$</span>E[<span class="fu">which.max</span>(E_test<span class="sc">$</span>rho)]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>best_E</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>[1] 2</code></pre>
 </div>
 </div>
 <p><strong>Q: What am I looking for in that plot?</strong> A: A peak. Too few dimensions and the reconstruction folds different states on top of each other (bad neighbours); too many and I’m fitting noise. The peak — here <span class="math inline">\(E = 2\)</span> — is my best embedding.</p>
-</section></section><section id="is-it-chaos-or-is-it-just-noise" class="level2"><h2 class="anchored" data-anchor-id="is-it-chaos-or-is-it-just-noise">Is it chaos, or is it just noise?</h2>
+</section>
+</section>
+<section id="is-it-chaos-or-is-it-just-noise" class="level2">
+<h2 class="anchored" data-anchor-id="is-it-chaos-or-is-it-just-noise">Is it chaos, or is it just noise?</h2>
 <p>This question is where EDM started: Sugihara and May showed that nonlinear forecasting like this could tell real deterministic chaos apart from measurement error in ecological and epidemiological time series (think measles, chickenpox) — cases where a simple linear analysis just sees “noise” <span class="citation" data-cites="sugihara_may_1990">(<a href="#ref-sugihara_may_1990" role="doc-biblioref">Sugihara &amp; May 1990</a>)</span>. Here’s the diagnostic: forecast the series at increasing horizons (<span class="math inline">\(T_p = 1, 2, 3, \dots\)</span>) and watch what happens to forecast skill.</p>
 <ul>
-<li>
-<strong>Chaotic</strong> systems: skill decays <em>smoothly</em> with horizon (small errors compound — the “butterfly effect”).</li>
-<li>
-<strong>Noise</strong>: skill is already bad at <span class="math inline">\(T_p=1\)</span> and stays flat and low.</li>
+<li><strong>Chaotic</strong> systems: skill decays <em>smoothly</em> with horizon (small errors compound — the “butterfly effect”).</li>
+<li><strong>Noise</strong>: skill is already bad at <span class="math inline">\(T_p=1\)</span> and stays flat and low.</li>
 </ul>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">horizon_chaos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/PredictInterval.html">PredictInterval</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">TentMap</span>, lib <span class="op">=</span> <span class="va">lib_range</span>, pred <span class="op">=</span> <span class="va">pred_range</span>,</span>
-<span>  E <span class="op">=</span> <span class="va">best_E</span>, columns <span class="op">=</span> <span class="st">"TentMap"</span>, target <span class="op">=</span> <span class="st">"TentMap"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>series <span class="op">=</span> <span class="st">"Chaotic (TentMap)"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">horizon_noise</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/PredictInterval.html">PredictInterval</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">TentMapNoise</span>, lib <span class="op">=</span> <span class="va">lib_range</span>, pred <span class="op">=</span> <span class="va">pred_range</span>,</span>
-<span>  E <span class="op">=</span> <span class="va">best_E</span>, columns <span class="op">=</span> <span class="st">"TentMap"</span>, target <span class="op">=</span> <span class="st">"TentMap"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>series <span class="op">=</span> <span class="st">"Noise (TentMapNoise)"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html">bind_rows</a></span><span class="op">(</span><span class="va">horizon_chaos</span>, <span class="va">horizon_noise</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Tp</span>, y <span class="op">=</span> <span class="va">rho</span>, color <span class="op">=</span> <span class="va">series</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1B7837"</span>, <span class="st">"grey60"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Prediction horizon (Tp, steps ahead)"</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">rho</span><span class="op">)</span>,</span>
-<span>       color <span class="op">=</span> <span class="cn">NULL</span>, title <span class="op">=</span> <span class="st">"Forecast skill vs. prediction horizon"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>horizon_chaos <span class="ot">&lt;-</span> <span class="fu">PredictInterval</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> TentMap, <span class="at">lib =</span> lib_range, <span class="at">pred =</span> pred_range,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> best_E, <span class="at">columns =</span> <span class="st">"TentMap"</span>, <span class="at">target =</span> <span class="st">"TentMap"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">series =</span> <span class="st">"Chaotic (TentMap)"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>horizon_noise <span class="ot">&lt;-</span> <span class="fu">PredictInterval</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> TentMapNoise, <span class="at">lib =</span> lib_range, <span class="at">pred =</span> pred_range,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> best_E, <span class="at">columns =</span> <span class="st">"TentMap"</span>, <span class="at">target =</span> <span class="st">"TentMap"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">series =</span> <span class="st">"Noise (TentMapNoise)"</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(horizon_chaos, horizon_noise) <span class="sc">|&gt;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Tp, <span class="at">y =</span> rho, <span class="at">color =</span> series)) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#1B7837"</span>, <span class="st">"grey60"</span>)) <span class="sc">+</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Prediction horizon (Tp, steps ahead)"</span>, <span class="at">y =</span> <span class="fu">expression</span>(rho),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Forecast skill vs. prediction horizon"</span>) <span class="sc">+</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="EDM_intro_files/figure-html/chaos_vs_noise-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="EDM_intro_files/figure-html/chaos_vs_noise-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p><strong>Q: Why does this matter for a real dataset?</strong> A: If your population’s forecast skill degrades gradually like the chaotic curve, you have a <em>deterministic but unpredictable-in-the-long-run</em> system — a completely different management problem than pure noise (where more monitoring effort won’t buy you better forecasts).</p>
-</section><section id="step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system" class="level2"><h2 class="anchored" data-anchor-id="step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system">Step 2 — S-map: does the “rulebook” change with the state of the system?</h2>
+</section>
+<section id="step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-s-map-does-the-rulebook-change-with-the-state-of-the-system">Step 2 — S-map: does the “rulebook” change with the state of the system?</h2>
 <p>Simplex gives you a forecast; <strong>S-map</strong> <span class="citation" data-cites="sugihara_1994">(<a href="#ref-sugihara_1994" role="doc-biblioref">Sugihara 1994</a>)</span> (sequential locally weighted global linear map) gives you something more diagnostic: it fits a <em>local</em> linear model around each point, weighting neighbours by</p>
 <p><span class="math display">\[
 w(d) = \exp\!\left(-\theta \frac{d}{\bar d}\right)
 \]</span></p>
 <ul>
-<li>
-<span class="math inline">\(d\)</span> = distance to a neighbour, <span class="math inline">\(\bar d\)</span> = average distance.</li>
-<li>
-<span class="math inline">\(\theta = 0\)</span>: every point gets equal weight → one <strong>global</strong> linear model (this is just standard linear autoregression).</li>
-<li>
-<span class="math inline">\(\theta &gt; 0\)</span>: nearby points matter more → the “rules” are allowed to change across the state space (<strong>state-dependence</strong>, i.e.&nbsp;nonlinearity).</li>
+<li><span class="math inline">\(d\)</span> = distance to a neighbour, <span class="math inline">\(\bar d\)</span> = average distance.</li>
+<li><span class="math inline">\(\theta = 0\)</span>: every point gets equal weight → one <strong>global</strong> linear model (this is just standard linear autoregression).</li>
+<li><span class="math inline">\(\theta &gt; 0\)</span>: nearby points matter more → the “rules” are allowed to change across the state space (<strong>state-dependence</strong>, i.e.&nbsp;nonlinearity).</li>
 </ul>
 <p><strong>Q: How does this tell me the system is nonlinear?</strong> A: If forecast skill <em>improves</em> as <span class="math inline">\(\theta\)</span> increases above 0, a single fixed rule can’t explain your data — the best-fitting local model changes depending on where you are on the attractor. That is itself evidence of nonlinear, state-dependent dynamics.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">theta_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/PredictNonlinear.html">PredictNonlinear</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">TentMap</span>, lib <span class="op">=</span> <span class="va">lib_range</span>, pred <span class="op">=</span> <span class="va">pred_range</span>,</span>
-<span>  E <span class="op">=</span> <span class="va">best_E</span>, columns <span class="op">=</span> <span class="st">"TentMap"</span>, target <span class="op">=</span> <span class="st">"TentMap"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">theta_test</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Theta</span>, y <span class="op">=</span> <span class="va">rho</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#1B7837"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"#1B7837"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">~</span><span class="st">"(local weighting / nonlinearity)"</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">rho</span><span class="op">)</span>,</span>
-<span>       title <span class="op">=</span> <span class="st">"S-map: does nonlinearity improve forecast skill?"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>theta_test <span class="ot">&lt;-</span> <span class="fu">PredictNonlinear</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> TentMap, <span class="at">lib =</span> lib_range, <span class="at">pred =</span> pred_range,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> best_E, <span class="at">columns =</span> <span class="st">"TentMap"</span>, <span class="at">target =</span> <span class="st">"TentMap"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>theta_test <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Theta, <span class="at">y =</span> rho)) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#1B7837"</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">"#1B7837"</span>) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(theta<span class="sc">~</span><span class="st">"(local weighting / nonlinearity)"</span>), <span class="at">y =</span> <span class="fu">expression</span>(rho),</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"S-map: does nonlinearity improve forecast skill?"</span>) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="EDM_intro_files/figure-html/smap_theta-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="EDM_intro_files/figure-html/smap_theta-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>The peak sits well above <span class="math inline">\(\theta = 0\)</span>: a single global linear rule underfits this system — exactly what I’d expect from a chaotic map, and exactly the pattern you should look for before assuming a linear model is good enough for your own data.</p>
-</section><section id="trying-it-on-a-real-population" class="level2"><h2 class="anchored" data-anchor-id="trying-it-on-a-real-population">Trying it on a real population</h2>
+</section>
+<section id="trying-it-on-a-real-population" class="level2">
+<h2 class="anchored" data-anchor-id="trying-it-on-a-real-population">Trying it on a real population</h2>
 <p><code>rEDM</code> ships a real dataset I like a lot for this: monthly counts of <em>Thrips imaginis</em> (an insect) in South Australia, alongside rainfall and temperature — a genuine, noisy, real-world ecological time series, not a toy.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">Thrips</span><span class="op">)</span></span>
-<span><span class="va">Thrips</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">Year</span>, <span class="va">Month</span>, <span class="va">Thrips_imaginis</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(Thrips)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Thrips <span class="sc">|&gt;</span> <span class="fu">select</span>(Year, Month, Thrips_imaginis) <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>  Year Month Thrips_imaginis
 1 1932     4             4.5
 2 1932     5            23.4
@@ -699,43 +768,52 @@ w(d) = \exp\!\left(-\theta \frac{d}{\bar d}\right)
 </div>
 <p><strong>Q: Same two questions as before — what E, and is it nonlinear?</strong></p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lib_thrips</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"1"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">Thrips</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">E_thrips</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/EmbedDimension.html">EmbedDimension</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">Thrips</span>, lib <span class="op">=</span> <span class="va">lib_thrips</span>, pred <span class="op">=</span> <span class="va">lib_thrips</span>,</span>
-<span>  columns <span class="op">=</span> <span class="st">"Thrips_imaginis"</span>, target <span class="op">=</span> <span class="st">"Thrips_imaginis"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">best_E_thrips</span> <span class="op">&lt;-</span> <span class="va">E_thrips</span><span class="op">$</span><span class="va">E</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.max</a></span><span class="op">(</span><span class="va">E_thrips</span><span class="op">$</span><span class="va">rho</span><span class="op">)</span><span class="op">]</span></span>
-<span></span>
-<span><span class="va">theta_thrips</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/PredictNonlinear.html">PredictNonlinear</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">Thrips</span>, lib <span class="op">=</span> <span class="va">lib_thrips</span>, pred <span class="op">=</span> <span class="va">lib_thrips</span>,</span>
-<span>  E <span class="op">=</span> <span class="va">best_E_thrips</span>, columns <span class="op">=</span> <span class="st">"Thrips_imaginis"</span>, target <span class="op">=</span> <span class="st">"Thrips_imaginis"</span>,</span>
-<span>  showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">theta_thrips</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Theta</span>, y <span class="op">=</span> <span class="va">rho</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#1B7837"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">2</span>, color <span class="op">=</span> <span class="st">"#1B7837"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">theta</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="va">rho</span><span class="op">)</span>,</span>
-<span>       title <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"Thrips imaginis, E = "</span>, <span class="va">best_E_thrips</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>lib_thrips <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"1"</span>, <span class="fu">nrow</span>(Thrips))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>E_thrips <span class="ot">&lt;-</span> <span class="fu">EmbedDimension</span>(</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> Thrips, <span class="at">lib =</span> lib_thrips, <span class="at">pred =</span> lib_thrips,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">columns =</span> <span class="st">"Thrips_imaginis"</span>, <span class="at">target =</span> <span class="st">"Thrips_imaginis"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>best_E_thrips <span class="ot">&lt;-</span> E_thrips<span class="sc">$</span>E[<span class="fu">which.max</span>(E_thrips<span class="sc">$</span>rho)]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>theta_thrips <span class="ot">&lt;-</span> <span class="fu">PredictNonlinear</span>(</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> Thrips, <span class="at">lib =</span> lib_thrips, <span class="at">pred =</span> lib_thrips,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> best_E_thrips, <span class="at">columns =</span> <span class="st">"Thrips_imaginis"</span>, <span class="at">target =</span> <span class="st">"Thrips_imaginis"</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>theta_thrips <span class="sc">|&gt;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Theta, <span class="at">y =</span> rho)) <span class="sc">+</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#1B7837"</span>) <span class="sc">+</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">color =</span> <span class="st">"#1B7837"</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="fu">expression</span>(theta), <span class="at">y =</span> <span class="fu">expression</span>(rho),</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="fu">paste0</span>(<span class="st">"Thrips imaginis, E = "</span>, best_E_thrips)) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="EDM_intro_files/figure-html/thrips_edm-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="EDM_intro_files/figure-html/thrips_edm-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Forecast skill is far from perfect (real insect counts are noisy), but it clearly rises above the linear (<span class="math inline">\(\theta=0\)</span>) baseline — a real population, not a simulation, showing the same nonlinear signature I built into the chaotic toy example above.</p>
-</section><section id="step-3-s-map-coefficients-reading-off-interaction-strength" class="level2"><h2 class="anchored" data-anchor-id="step-3-s-map-coefficients-reading-off-interaction-strength">Step 3 — S-map coefficients: reading off interaction strength</h2>
+</section>
+<section id="step-3-s-map-coefficients-reading-off-interaction-strength" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-s-map-coefficients-reading-off-interaction-strength">Step 3 — S-map coefficients: reading off interaction strength</h2>
 <p>So far I’ve only used S-map’s <em>forecast skill</em>. But since S-map fits an actual local linear model at every point, I can also look at its <strong>coefficients</strong> — and if I embed more than one species together, those coefficients are interpretable as time-varying interaction strengths (essentially, a Jacobian): “how much does a change in species <span class="math inline">\(j\)</span> move species <span class="math inline">\(i\)</span>, right now, given the current state of the system?” <span class="citation" data-cites="sugihara_1994">(<a href="#ref-sugihara_1994" role="doc-biblioref">Sugihara 1994</a>)</span></p>
 <p>I’ll use <code>block_3sp</code>, a bundled 3-species dataset already lagged for me:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">block_3sp</span><span class="op">)</span></span>
-<span><span class="va">species_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"x_t"</span>, <span class="st">"y_t"</span>, <span class="st">"z_t"</span><span class="op">)</span></span>
-<span><span class="va">block_3sp</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">time</span>, <span class="fu"><a href="https://tidyselect.r-lib.org/reference/all_of.html">all_of</a></span><span class="op">(</span><span class="va">species_cols</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(block_3sp)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>species_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x_t"</span>, <span class="st">"y_t"</span>, <span class="st">"z_t"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>block_3sp <span class="sc">|&gt;</span> <span class="fu">select</span>(time, <span class="fu">all_of</span>(species_cols)) <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>  time        x_t         y_t         z_t
 1    3 -1.9176852 -0.11318805  1.53523878
 2    4 -0.9623176 -1.10677859 -1.49295576
@@ -746,34 +824,40 @@ w(d) = \exp\!\left(-\theta \frac{d}{\bar d}\right)
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">smap_out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/SMap.html">SMap</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">block_3sp</span>, lib <span class="op">=</span> <span class="st">"1 100"</span>, pred <span class="op">=</span> <span class="st">"101 190"</span>, E <span class="op">=</span> <span class="fl">3</span>,</span>
-<span>  columns <span class="op">=</span> <span class="va">species_cols</span>, target <span class="op">=</span> <span class="st">"x_t"</span>, embedded <span class="op">=</span> <span class="cn">TRUE</span>, theta <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">smap_out</span><span class="op">$</span><span class="va">coefficients</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html">rename</a></span><span class="op">(</span>effect_of_x <span class="op">=</span> <span class="fl">3</span>, effect_of_y <span class="op">=</span> <span class="fl">4</span>, effect_of_z <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html">select</a></span><span class="op">(</span><span class="va">time</span>, <span class="va">effect_of_x</span>, <span class="va">effect_of_y</span>, <span class="va">effect_of_z</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span><span class="op">-</span><span class="va">time</span>, names_to <span class="op">=</span> <span class="st">"predictor"</span>, values_to <span class="op">=</span> <span class="st">"coefficient"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">time</span>, y <span class="op">=</span> <span class="va">coefficient</span>, color <span class="op">=</span> <span class="va">predictor</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span>, color <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_color_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1B7837"</span>, <span class="st">"#762A83"</span>, <span class="st">"#2166AC"</span><span class="op">)</span>,</span>
-<span>                      labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"effect of x on x"</span>, <span class="st">"effect of y on x"</span>, <span class="st">"effect of z on x"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Time"</span>, y <span class="op">=</span> <span class="st">"S-map coefficient"</span>, color <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>       title <span class="op">=</span> <span class="st">"Time-varying effect of x, y and z on species x"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>smap_out <span class="ot">&lt;-</span> <span class="fu">SMap</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> block_3sp, <span class="at">lib =</span> <span class="st">"1 100"</span>, <span class="at">pred =</span> <span class="st">"101 190"</span>, <span class="at">E =</span> <span class="dv">3</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">columns =</span> species_cols, <span class="at">target =</span> <span class="st">"x_t"</span>, <span class="at">embedded =</span> <span class="cn">TRUE</span>, <span class="at">theta =</span> <span class="dv">2</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>smap_out<span class="sc">$</span>coefficients <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">effect_of_x =</span> <span class="dv">3</span>, <span class="at">effect_of_y =</span> <span class="dv">4</span>, <span class="at">effect_of_z =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(time, effect_of_x, effect_of_y, effect_of_z) <span class="sc">|&gt;</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>time, <span class="at">names_to =</span> <span class="st">"predictor"</span>, <span class="at">values_to =</span> <span class="st">"coefficient"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> coefficient, <span class="at">color =</span> predictor)) <span class="sc">+</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#1B7837"</span>, <span class="st">"#762A83"</span>, <span class="st">"#2166AC"</span>),</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"effect of x on x"</span>, <span class="st">"effect of y on x"</span>, <span class="st">"effect of z on x"</span>)) <span class="sc">+</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time"</span>, <span class="at">y =</span> <span class="st">"S-map coefficient"</span>, <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Time-varying effect of x, y and z on species x"</span>) <span class="sc">+</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="EDM_intro_files/figure-html/smap_coefficients-1.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure">
+<p><img src="EDM_intro_files/figure-html/smap_coefficients-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p><strong>Q: why not just fit one regression coefficient per pair of species and be done with it?</strong> A: Because in a nonlinear system that single number is a lie by omission — the true effect of <span class="math inline">\(y\)</span> on <span class="math inline">\(x\)</span> isn’t constant, it depends on the state you’re in. The plot above <em>is</em> that dependence, made visible: the “effect of <span class="math inline">\(y\)</span> on <span class="math inline">\(x\)</span>” line isn’t flat, it swings around zero as the system moves through different parts of its attractor.</p>
-</section><section id="step-4-multiview-embedding-letting-the-data-pick-the-best-variables" class="level2"><h2 class="anchored" data-anchor-id="step-4-multiview-embedding-letting-the-data-pick-the-best-variables">Step 4 — Multiview embedding: letting the data pick the best variables</h2>
+</section>
+<section id="step-4-multiview-embedding-letting-the-data-pick-the-best-variables" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-multiview-embedding-letting-the-data-pick-the-best-variables">Step 4 — Multiview embedding: letting the data pick the best variables</h2>
 <p>Everything above used one fixed embedding. <strong>Multiview</strong> asks: what if I don’t have to commit to one? Ye and Sugihara’s approach is refreshingly simple <span class="citation" data-cites="ye_2016">(<a href="#ref-ye_2016" role="doc-biblioref">Ye &amp; Sugihara 2016</a>)</span>:</p>
 <ul>
 <li>Build <em>every</em> candidate embedding of dimension <span class="math inline">\(E\)</span> you can make out of your observed variables (including different lags).</li>
@@ -782,23 +866,26 @@ w(d) = \exp\!\left(-\theta \frac{d}{\bar d}\right)
 </ul>
 <p><strong>Q: doesn’t that risk overfitting — cherry-picking whatever worked in-sample?</strong> A: A little, which is why you average several good embeddings rather than keeping only the single best one — that’s what tames the cherry-picking. Let’s check whether it actually beats a plain univariate forecast on the same 3-species system:</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">uni_out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/Simplex.html">Simplex</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">block_3sp</span>, lib <span class="op">=</span> <span class="st">"1 100"</span>, pred <span class="op">=</span> <span class="st">"101 195"</span>,</span>
-<span>  E <span class="op">=</span> <span class="fl">3</span>, columns <span class="op">=</span> <span class="st">"x_t"</span>, target <span class="op">=</span> <span class="st">"x_t"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">uni_rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/ComputeError.html">ComputeError</a></span><span class="op">(</span><span class="va">uni_out</span><span class="op">$</span><span class="va">Observations</span>, <span class="va">uni_out</span><span class="op">$</span><span class="va">Predictions</span><span class="op">)</span><span class="op">$</span><span class="va">rho</span></span>
-<span></span>
-<span><span class="va">mv_out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/Multiview.html">Multiview</a></span><span class="op">(</span></span>
-<span>  dataFrame <span class="op">=</span> <span class="va">block_3sp</span>, lib <span class="op">=</span> <span class="st">"1 100"</span>, pred <span class="op">=</span> <span class="st">"101 195"</span>,</span>
-<span>  E <span class="op">=</span> <span class="fl">3</span>, columns <span class="op">=</span> <span class="va">species_cols</span>, target <span class="op">=</span> <span class="st">"x_t"</span>, showPlot <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">mv_rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/rEDM/man/ComputeError.html">ComputeError</a></span><span class="op">(</span><span class="va">mv_out</span><span class="op">$</span><span class="va">Predictions</span><span class="op">$</span><span class="va">Observations</span>, <span class="va">mv_out</span><span class="op">$</span><span class="va">Predictions</span><span class="op">$</span><span class="va">Predictions</span><span class="op">)</span><span class="op">$</span><span class="va">rho</span></span>
-<span></span>
-<span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
-<span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Univariate Simplex (x only)"</span>, <span class="st">"Multiview (x, y, z)"</span><span class="op">)</span>,</span>
-<span>  rho <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">uni_rho</span>, <span class="va">mv_rho</span><span class="op">)</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>uni_out <span class="ot">&lt;-</span> <span class="fu">Simplex</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> block_3sp, <span class="at">lib =</span> <span class="st">"1 100"</span>, <span class="at">pred =</span> <span class="st">"101 195"</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> <span class="dv">3</span>, <span class="at">columns =</span> <span class="st">"x_t"</span>, <span class="at">target =</span> <span class="st">"x_t"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>uni_rho <span class="ot">&lt;-</span> <span class="fu">ComputeError</span>(uni_out<span class="sc">$</span>Observations, uni_out<span class="sc">$</span>Predictions)<span class="sc">$</span>rho</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>mv_out <span class="ot">&lt;-</span> <span class="fu">Multiview</span>(</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataFrame =</span> block_3sp, <span class="at">lib =</span> <span class="st">"1 100"</span>, <span class="at">pred =</span> <span class="st">"101 195"</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> <span class="dv">3</span>, <span class="at">columns =</span> species_cols, <span class="at">target =</span> <span class="st">"x_t"</span>, <span class="at">showPlot =</span> <span class="cn">FALSE</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>mv_rho <span class="ot">&lt;-</span> <span class="fu">ComputeError</span>(mv_out<span class="sc">$</span>Predictions<span class="sc">$</span>Observations, mv_out<span class="sc">$</span>Predictions<span class="sc">$</span>Predictions)<span class="sc">$</span>rho</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="fu">c</span>(<span class="st">"Univariate Simplex (x only)"</span>, <span class="st">"Multiview (x, y, z)"</span>),</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">rho =</span> <span class="fu">c</span>(uni_rho, mv_rho)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 x 2
   method                        rho
   &lt;chr&gt;                       &lt;dbl&gt;
@@ -807,44 +894,39 @@ w(d) = \exp\!\left(-\theta \frac{d}{\bar d}\right)
 </div>
 </div>
 <p>Multiview comes out ahead, using nothing I hadn’t already measured — just letting the data decide which lagged combinations of <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> are worth listening to, instead of me guessing.</p>
-</section><section id="take-home" class="level2"><h2 class="anchored" data-anchor-id="take-home">Take-home</h2>
+</section>
+<section id="take-home" class="level2">
+<h2 class="anchored" data-anchor-id="take-home">Take-home</h2>
 <ul>
 <li>Linear correlation-based methods assume a fixed relationship. Ecological systems often don’t have one.</li>
 <li>EDM sidesteps that by reconstructing the system’s attractor directly from lagged values of a time series (Takens’ theorem) — no equations required.</li>
-<li>
-<strong>Simplex projection</strong> forecasts by analogy to the nearest neighbours in that reconstruction; sweeping <span class="math inline">\(E\)</span> tells you the reconstruction’s dimensionality, and sweeping <span class="math inline">\(T_p\)</span> tells you chaos from noise <span class="citation" data-cites="sugihara_may_1990">(<a href="#ref-sugihara_may_1990" role="doc-biblioref">Sugihara &amp; May 1990</a>)</span>.</li>
-<li>
-<strong>S-map</strong> <span class="citation" data-cites="sugihara_1994">(<a href="#ref-sugihara_1994" role="doc-biblioref">Sugihara 1994</a>)</span> checks whether a <em>local, state-dependent</em> model beats a single global linear one — the diagnostic for nonlinearity — and its coefficients double as time-varying interaction strengths once you embed more than one variable.</li>
-<li>
-<strong>Multiview</strong> <span class="citation" data-cites="ye_2016">(<a href="#ref-ye_2016" role="doc-biblioref">Ye &amp; Sugihara 2016</a>)</span> lets forecast skill, not intuition, pick which combination of variables and lags to trust.</li>
+<li><strong>Simplex projection</strong> forecasts by analogy to the nearest neighbours in that reconstruction; sweeping <span class="math inline">\(E\)</span> tells you the reconstruction’s dimensionality, and sweeping <span class="math inline">\(T_p\)</span> tells you chaos from noise <span class="citation" data-cites="sugihara_may_1990">(<a href="#ref-sugihara_may_1990" role="doc-biblioref">Sugihara &amp; May 1990</a>)</span>.</li>
+<li><strong>S-map</strong> <span class="citation" data-cites="sugihara_1994">(<a href="#ref-sugihara_1994" role="doc-biblioref">Sugihara 1994</a>)</span> checks whether a <em>local, state-dependent</em> model beats a single global linear one — the diagnostic for nonlinearity — and its coefficients double as time-varying interaction strengths once you embed more than one variable.</li>
+<li><strong>Multiview</strong> <span class="citation" data-cites="ye_2016">(<a href="#ref-ye_2016" role="doc-biblioref">Ye &amp; Sugihara 2016</a>)</span> lets forecast skill, not intuition, pick which combination of variables and lags to trust.</li>
 <li>Everything here used one variable at a time (or, for S-map coefficients and Multiview, a handful measured together). The natural next question is <em>interaction between</em> variables — does species <span class="math inline">\(A\)</span> actually drive species <span class="math inline">\(B\)</span>? That’s what convergent cross mapping is for, next notebook.</li>
-</ul></section><section id="further-reading" class="level2"><h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+</ul>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
 <ul>
-<li>
-<span class="citation" data-cites="chang_empirical_2017">Chang <em>et al.</em> (<a href="#ref-chang_empirical_2017" role="doc-biblioref">2017</a>)</span> — a hands-on <code>rEDM</code> walkthrough I leaned on heavily here.</li>
-<li>
-<a href="https://phdinds-aim.github.io/time_series_handbook/05_SimplexandSmapProjections/05_Empirical%20Dynamic%20Modelling%20%28Simplex%20and%20SMap_Projections%29.html">Time Series Analysis Handbook, ch.&nbsp;5 — Simplex and S-map projections</a> — the Python-flavoured version of everything above, with more detail on multivariate embeddings.</li>
-<li>
-<a href="https://ha0ye.github.io/rEDM/articles/rEDM.html">The official <code>rEDM</code> package vignette</a> — covers the same ground as this notebook (Simplex, S-map, S-map coefficients, Multiview, CCM) using the package’s earlier API; a good second reference if you get stuck on syntax.</li>
-<li>
-<span class="citation" data-cites="sugihara_may_1990">Sugihara &amp; May (<a href="#ref-sugihara_may_1990" role="doc-biblioref">1990</a>)</span> — the founding EDM paper: using nonlinear forecasting to tell chaos from measurement error in real epidemiological time series.</li>
-<li>
-<span class="citation" data-cites="sugihara_1994">Sugihara (<a href="#ref-sugihara_1994" role="doc-biblioref">1994</a>)</span> — introduces S-map.</li>
-<li>
-<span class="citation" data-cites="dixon_1999">Dixon <em>et al.</em> (<a href="#ref-dixon_1999" role="doc-biblioref">1999</a>)</span> — an early, high-stakes real-world validation: forecasting larval reef-fish supply, not just toy chaotic maps.</li>
-<li>
-<span class="citation" data-cites="sugihara_2012">Sugihara <em>et al.</em> (<a href="#ref-sugihara_2012" role="doc-biblioref">2012</a>)</span> — introduces Convergent Cross Mapping; the full story is in the <a href="../../notebooks/edm/CCM_example.html">next notebook</a>.</li>
-<li>
-<span class="citation" data-cites="ye_2016">Ye &amp; Sugihara (<a href="#ref-ye_2016" role="doc-biblioref">2016</a>)</span> — introduces Multiview embedding.</li>
-<li>
-<span class="citation" data-cites="ye_distinguishing_2015">Ye <em>et al.</em> (<a href="#ref-ye_distinguishing_2015" role="doc-biblioref">2015</a>)</span> — the time-lag extension to CCM, also covered in the <a href="../../notebooks/edm/CCM_example.html">next notebook</a>.</li>
+<li><span class="citation" data-cites="chang_empirical_2017">Chang <em>et al.</em> (<a href="#ref-chang_empirical_2017" role="doc-biblioref">2017</a>)</span> — a hands-on <code>rEDM</code> walkthrough I leaned on heavily here.</li>
+<li><a href="https://phdinds-aim.github.io/time_series_handbook/05_SimplexandSmapProjections/05_Empirical%20Dynamic%20Modelling%20%28Simplex%20and%20SMap_Projections%29.html">Time Series Analysis Handbook, ch.&nbsp;5 — Simplex and S-map projections</a> — the Python-flavoured version of everything above, with more detail on multivariate embeddings.</li>
+<li><a href="https://ha0ye.github.io/rEDM/articles/rEDM.html">The official <code>rEDM</code> package vignette</a> — covers the same ground as this notebook (Simplex, S-map, S-map coefficients, Multiview, CCM) using the package’s earlier API; a good second reference if you get stuck on syntax.</li>
+<li><span class="citation" data-cites="sugihara_may_1990">Sugihara &amp; May (<a href="#ref-sugihara_may_1990" role="doc-biblioref">1990</a>)</span> — the founding EDM paper: using nonlinear forecasting to tell chaos from measurement error in real epidemiological time series.</li>
+<li><span class="citation" data-cites="sugihara_1994">Sugihara (<a href="#ref-sugihara_1994" role="doc-biblioref">1994</a>)</span> — introduces S-map.</li>
+<li><span class="citation" data-cites="dixon_1999">Dixon <em>et al.</em> (<a href="#ref-dixon_1999" role="doc-biblioref">1999</a>)</span> — an early, high-stakes real-world validation: forecasting larval reef-fish supply, not just toy chaotic maps.</li>
+<li><span class="citation" data-cites="sugihara_2012">Sugihara <em>et al.</em> (<a href="#ref-sugihara_2012" role="doc-biblioref">2012</a>)</span> — introduces Convergent Cross Mapping; the full story is in the <a href="../../notebooks/edm/CCM_example.html">next notebook</a>.</li>
+<li><span class="citation" data-cites="ye_2016">Ye &amp; Sugihara (<a href="#ref-ye_2016" role="doc-biblioref">2016</a>)</span> — introduces Multiview embedding.</li>
+<li><span class="citation" data-cites="ye_distinguishing_2015">Ye <em>et al.</em> (<a href="#ref-ye_distinguishing_2015" role="doc-biblioref">2015</a>)</span> — the time-lag extension to CCM, also covered in the <a href="../../notebooks/edm/CCM_example.html">next notebook</a>.</li>
 </ul>
 
 
 <!-- -->
 
 
-</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-chang_empirical_2017" class="csl-entry" role="listitem">
 Chang, C.-W., Ushio, M. &amp; Hsieh, C. (2017). <a href="https://doi.org/10.1007/s11284-017-1469-9">Empirical dynamic modeling for beginners</a>. <em>Ecol Res</em>, 32, 785–796.
 </div>
@@ -866,8 +948,10 @@ Ye, H., Deyle, E.R., Gilarranz, L.J. &amp; Sugihara, G. (2015). <a href="https:/
 <div id="ref-ye_2016" class="csl-entry" role="listitem">
 Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag0863">Information leverage in interconnected ecosystems: Overcoming the curse of dimensionality</a>. <em>Science</em>, 353, 922–925.
 </div>
-</div></section></div></main><!-- /main --><!-- Home page profile photo is pinned to the upper-left corner via
-     img.about-image[src="docs/media/LC.jpeg"] in styles.scss. No script needed. --><script id="quarto-html-after-body" type="application/javascript">
+</div></section></div></main> <!-- /main -->
+<!-- Home page profile photo is pinned to the upper-left corner via
+     img.about-image[src="docs/media/LC.jpeg"] in styles.scss. No script needed. -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -931,14 +1015,13 @@ Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag08
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -972,16 +1055,16 @@ Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag08
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -1330,7 +1413,9 @@ Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag08
       }
     }
   });
-  </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
       <a href="../../notebooks/registered_reports/Registered_Reports.html" class="pagination-link" aria-label="Registered Reports: what are they?">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Registered Reports: what are they?</span>
       </a>          
@@ -1341,7 +1426,7 @@ Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag08
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<div class="sourceCode" id="cb15" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Empirical Dynamic Modelling: an introduction"</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Leonardo Capitani"</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "07/22/2026"</span></span>
@@ -1629,10 +1714,11 @@ Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag08
 <span id="cb15-286"><a href="#cb15-286" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>@dixon_1999 — an early, high-stakes real-world validation: forecasting larval reef-fish supply, not just toy chaotic maps.</span>
 <span id="cb15-287"><a href="#cb15-287" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>@sugihara_2012 — introduces Convergent Cross Mapping; the full story is in the <span class="co">[</span><span class="ot">next notebook</span><span class="co">](../edm/CCM_example.qmd)</span>.</span>
 <span id="cb15-288"><a href="#cb15-288" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>@ye_2016 — introduces Multiview embedding.</span>
-<span id="cb15-289"><a href="#cb15-289" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>@ye_distinguishing_2015 — the time-lag extension to CCM, also covered in the <span class="co">[</span><span class="ot">next notebook</span><span class="co">](../edm/CCM_example.qmd)</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb15-289"><a href="#cb15-289" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>@ye_distinguishing_2015 — the time-lag extension to CCM, also covered in the <span class="co">[</span><span class="ot">next notebook</span><span class="co">](../edm/CCM_example.qmd)</span>.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
+<footer class="footer">
+  <div class="nav-footer">
     <div class="nav-footer-left">
 <p>This website is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attributions 4.0 International License</a></p>
 </div>   
@@ -1644,6 +1730,8 @@ Ye, H. &amp; Sugihara, G. (2016). <a href="https://doi.org/10.1126/science.aag08
 </div>
   </div>
 </footer>
+
+
 
 
 </body></html>

@@ -157,5 +157,8 @@
   },
   "consulting.qmd": {
     "consulting.html": "8c85cecc"
+  },
+  "notebooks/bifurcation/bifurcation_diagrams.qmd": {
+    "bifurcation_diagrams.html": "1da54ffb"
   }
 }

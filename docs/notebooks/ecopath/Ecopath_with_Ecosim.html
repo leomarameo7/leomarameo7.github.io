@@ -1,23 +1,20 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.7.31">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
 <meta name="author" content="Leonardo Capitani">
 <meta name="dcterms.date" content="2026-08-11">
+
 <title>Ecopath with Ecosim, and its R counterpart Rpath – Leonardo Capitani</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -64,6 +61,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -81,6 +79,7 @@ div.csl-indent {
   margin-left: 2em;
 }</style>
 
+
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
@@ -96,16 +95,17 @@ div.csl-indent {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-8ef56b68f8fa1e9d2ba328e99e439f80.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-3c1dff8a7e2a91cb6b7cd0086e555aa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-50440a21528d21961e9ef070ace95bab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-3c1dff8a7e2a91cb6b7cd0086e555aa8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4c28432bc65b5f3d5aba005f083cb4b3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4a6b3a4ccd991974bc58339e44827426.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4c28432bc65b5f3d5aba005f083cb4b3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -131,7 +131,12 @@ div.csl-indent {
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -142,7 +147,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -157,7 +162,9 @@ window.Quarto = {
   typesetMath
 };
 </script>
+
 </head>
+
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
@@ -323,7 +330,9 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Leonardo Capitani</span>
@@ -335,7 +344,7 @@ window.Quarto = {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
@@ -374,12 +383,14 @@ window.Quarto = {
 <span class="menu-text"></span></a>
   </li>  
 </ul>
-</div> <!-- /navcollapse -->
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
@@ -387,11 +398,15 @@ window.Quarto = {
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
-  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-<li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/index_notebooks.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">All notebooks</span></a>
@@ -405,15 +420,15 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/registered_reports/Registered_Reports.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Registered Reports: what are they?</span></a>
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
@@ -422,8 +437,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/edm/EDM_intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Empirical Dynamic Modelling: intro</span></a>
@@ -433,6 +448,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/edm/CCM_example.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Convergent Cross Mapping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/bifurcation/bifurcation_diagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bifurcation diagrams</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -448,7 +469,7 @@ window.Quarto = {
   </div>
 </li>
       </ul>
-</li>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
@@ -457,8 +478,8 @@ window.Quarto = {
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
-<li class="sidebar-item">
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../notebooks/priors/Visualize_priors.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Priors</span></a>
@@ -477,41 +498,61 @@ window.Quarto = {
   </div>
 </li>
       </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Dashboards</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../apps/beaver-demo/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Beavers in Swiss streams</span></a>
+  </div>
 </li>
+      </ul>
+  </li>
     </ul>
-</div>
-</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
    
   <ul>
-<li><a href="#why-this-notebook" id="toc-why-this-notebook" class="nav-link active" data-scroll-target="#why-this-notebook">Why this notebook</a></li>
+  <li><a href="#why-this-notebook" id="toc-why-this-notebook" class="nav-link active" data-scroll-target="#why-this-notebook">Why this notebook</a></li>
   <li><a href="#part-1-what-ecopath-is" id="toc-part-1-what-ecopath-is" class="nav-link" data-scroll-target="#part-1-what-ecopath-is">Part 1 — What Ecopath is</a></li>
   <li><a href="#part-2-rpath" id="toc-part-2-rpath" class="nav-link" data-scroll-target="#part-2-rpath">Part 2 — Rpath</a></li>
-  <li>
-<a href="#part-3-rebuilding-the-rocas-atoll-model" id="toc-part-3-rebuilding-the-rocas-atoll-model" class="nav-link" data-scroll-target="#part-3-rebuilding-the-rocas-atoll-model">Part 3 — Rebuilding the Rocas Atoll model</a>
+  <li><a href="#part-3-rebuilding-the-rocas-atoll-model" id="toc-part-3-rebuilding-the-rocas-atoll-model" class="nav-link" data-scroll-target="#part-3-rebuilding-the-rocas-atoll-model">Part 3 — Rebuilding the Rocas Atoll model</a>
   <ul class="collapse">
-<li><a href="#two-data-problems-worth-naming" id="toc-two-data-problems-worth-naming" class="nav-link" data-scroll-target="#two-data-problems-worth-naming">Two data problems worth naming</a></li>
+  <li><a href="#two-data-problems-worth-naming" id="toc-two-data-problems-worth-naming" class="nav-link" data-scroll-target="#two-data-problems-worth-naming">Two data problems worth naming</a></li>
   <li><a href="#does-the-rebuild-reproduce-the-published-model" id="toc-does-the-rebuild-reproduce-the-published-model" class="nav-link" data-scroll-target="#does-the-rebuild-reproduce-the-published-model">Does the rebuild reproduce the published model?</a></li>
   <li><a href="#balancing" id="toc-balancing" class="nav-link" data-scroll-target="#balancing">Balancing</a></li>
-  </ul>
-</li>
-  <li>
-<a href="#part-4-ecosim-under-warming" id="toc-part-4-ecosim-under-warming" class="nav-link" data-scroll-target="#part-4-ecosim-under-warming">Part 4 — Ecosim under warming</a>
+  </ul></li>
+  <li><a href="#part-4-ecosim-under-warming" id="toc-part-4-ecosim-under-warming" class="nav-link" data-scroll-target="#part-4-ecosim-under-warming">Part 4 — Ecosim under warming</a>
   <ul class="collapse">
-<li><a href="#the-temperature-forcing" id="toc-the-temperature-forcing" class="nav-link" data-scroll-target="#the-temperature-forcing">The temperature forcing</a></li>
+  <li><a href="#the-temperature-forcing" id="toc-the-temperature-forcing" class="nav-link" data-scroll-target="#the-temperature-forcing">The temperature forcing</a></li>
   <li><a href="#is-the-baseline-stationary" id="toc-is-the-baseline-stationary" class="nav-link" data-scroll-target="#is-the-baseline-stationary">Is the baseline stationary?</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   <li><a href="#where-the-model-stops-being-believable" id="toc-where-the-model-stops-being-believable" class="nav-link" data-scroll-target="#where-the-model-stops-being-believable">Where the model stops being believable</a></li>
-  </ul>
-</li>
+  </ul></li>
   <li><a href="#what-to-take-from-this" id="toc-what-to-take-from-this" class="nav-link" data-scroll-target="#what-to-take-from-this">What to take from this</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  </ul></nav>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/edm/EDM_intro.html">Ecological Modelling</a></li><li class="breadcrumb-item"><a href="../../notebooks/ecopath/Ecopath_with_Ecosim.html">Ecopath with Ecosim (Rpath)</a></li></ol></nav><div class="quarto-title">
+<main class="content column-body" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/edm/EDM_intro.html">Ecological Modelling</a></li><li class="breadcrumb-item"><a href="../../notebooks/ecopath/Ecopath_with_Ecosim.html">Ecopath with Ecosim (Rpath)</a></li></ol></nav>
+<div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Ecopath with Ecosim, and its R counterpart Rpath</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
@@ -536,7 +577,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">August 28, 2026</p>
+      <p class="date-modified">December 15, 2026</p>
     </div>
   </div>
     
@@ -544,10 +585,16 @@ window.Quarto = {
   
 
 
-</header><section id="why-this-notebook" class="level2"><h2 class="anchored" data-anchor-id="why-this-notebook">Why this notebook</h2>
+</header>
+
+
+<section id="why-this-notebook" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-notebook">Why this notebook</h2>
 <p>Ecopath with Ecosim (EwE) is the most widely used food-web modelling framework in fisheries and marine ecology, and for most of its life it has been used through a Windows GUI. That is a problem for reproducibility: a model built by clicking is hard to version, hard to review, and hard to rerun.</p>
 <p><a href="https://github.com/NOAA-EDAB/Rpath">Rpath</a> is an R implementation of the same equations. This notebook introduces the framework, then rebuilds a real published model — the Rocas Atoll food web from <a href="https://doi.org/10.1007/s10021-021-00691-z">Capitani et al.&nbsp;2022</a> — entirely in code, and runs it forward under warming scenarios. I am the first author of that paper, so I am rebuilding my own model here, which also makes this an honest test of whether my own archived inputs are complete enough to reconstruct it.</p>
-</section><section id="part-1-what-ecopath-is" class="level2"><h2 class="anchored" data-anchor-id="part-1-what-ecopath-is">Part 1 — What Ecopath is</h2>
+</section>
+<section id="part-1-what-ecopath-is" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-what-ecopath-is">Part 1 — What Ecopath is</h2>
 <p>Ecopath is a <strong>mass-balance snapshot</strong> of a food web. It assumes that, over the period described, production of each group is accounted for by everything that removes it. The framework goes back to <span class="citation" data-cites="polovina1984">Polovina (<a href="#ref-polovina1984" role="doc-biblioref">1984</a>)</span> and was developed into its modern form by <span class="citation" data-cites="christensen1992">Christensen and Pauly (<a href="#ref-christensen1992" role="doc-biblioref">1992</a>)</span> and <span class="citation" data-cites="christensen2004">Christensen and Walters (<a href="#ref-christensen2004" role="doc-biblioref">2004</a>)</span>.</p>
 <p>The first master equation says production is either eaten, caught, exported, or accumulated:</p>
 <p><span class="math display">\[
@@ -566,57 +613,69 @@ Q_i \;=\; P_i \;+\; R_i \;+\; U_i
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>The balance criterion
+The balance criterion
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>A model is <em>balanced</em> when <span class="math inline">\(EE \le 1\)</span> for every group. <span class="math inline">\(EE &gt; 1\)</span> means the food web demands more of a group than it can produce — the model is asking a prey population to be eaten more than once. Getting from an unbalanced first draft to a balanced model is most of the work in any EwE study.</p>
 </div>
 </div>
-<p><strong>Ecosim</strong> <span class="citation" data-cites="walters1997">(<a href="#ref-walters1997" role="doc-biblioref">Walters et al. 1997</a>)</span> makes the snapshot dynamic. It re-expresses the same web as coupled differential equations,</p>
+<p><strong>Ecosim</strong> <span class="citation" data-cites="walters1997">(<a href="#ref-walters1997" role="doc-biblioref">Walters, Christensen, and Pauly 1997</a>)</span> makes the snapshot dynamic. It re-expresses the same web as coupled differential equations,</p>
 <p><span class="math display">\[
 \frac{dB_i}{dt} \;=\; g_i \sum_j Q_{ji} \;-\; \sum_j Q_{ij} \;+\; I_i \;-\; (M0_i + F_i + e_i)\,B_i
 \]</span></p>
 <p>with <span class="math inline">\(g_i\)</span> the growth efficiency, and predation rates set by <strong>foraging arena theory</strong>: prey are split into a vulnerable and an invulnerable pool, and the exchange rate between them (the <em>vulnerability</em>, <span class="math inline">\(v\)</span>) decides whether a predator–prey link is top-down (<span class="math inline">\(v\)</span> large) or bottom-up (<span class="math inline">\(v\)</span> near 1) controlled. Vulnerabilities are the main tuning parameters when fitting Ecosim to time series.</p>
-</section><section id="part-2-rpath" class="level2"><h2 class="anchored" data-anchor-id="part-2-rpath">Part 2 — Rpath</h2>
-<p>Rpath is the R implementation, developed at NOAA’s Ecosystem Dynamics and Assessment Branch. It reproduces the Ecopath algorithm and the Ecosim differential equations in C++ under an R interface, and it is the reference for reproducible EwE work <span class="citation" data-cites="lucey2020">(<a href="#ref-lucey2020" role="doc-biblioref">Lucey et al. 2020</a>)</span>.</p>
+</section>
+<section id="part-2-rpath" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-rpath">Part 2 — Rpath</h2>
+<p>Rpath is the R implementation, developed at NOAA’s Ecosystem Dynamics and Assessment Branch. It reproduces the Ecopath algorithm and the Ecosim differential equations in C++ under an R interface, and it is the reference for reproducible EwE work <span class="citation" data-cites="lucey2020">(<a href="#ref-lucey2020" role="doc-biblioref">Lucey, Gaichas, and Aydin 2020</a>)</span>.</p>
 <p><strong>Authors of the package</strong> — Kerim Aydin, Sean Lucey, Sarah Gaichas, Sarah Weisberg and Andy Whitehouse, with contributions from Bia Dias, Ron Klasky, Andy Beet and Max Grezlik <span class="citation" data-cites="rpath">(<a href="#ref-rpath" role="doc-biblioref">Aydin et al. 2026</a>)</span>. The package documentation and vignette are at <a href="https://noaa-edab.github.io/Rpath/articles/Rpath.html">noaa-edab.github.io/Rpath</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://noaa-edab.github.io/Rpath/">Rpath</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com">data.table</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org">ggplot2</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"Rpath version:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/packageDescription.html">packageVersion</a></span><span class="op">(</span><span class="st">"Rpath"</span><span class="op">)</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(Rpath)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Rpath version:"</span>, <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"Rpath"</span>)), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>Rpath version: 1.1.0 </code></pre>
 </div>
 </div>
 <p>The workflow has three objects: a <strong>parameter object</strong> (<code>create.rpath.params</code>), a <strong>balanced model</strong> (<code>rpath</code>), and a <strong>scenario</strong> (<code>rsim.scenario</code>) that you run forward with <code>rsim.run</code>.</p>
-</section><section id="part-3-rebuilding-the-rocas-atoll-model" class="level2"><h2 class="anchored" data-anchor-id="part-3-rebuilding-the-rocas-atoll-model">Part 3 — Rebuilding the Rocas Atoll model</h2>
+</section>
+<section id="part-3-rebuilding-the-rocas-atoll-model" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-rebuilding-the-rocas-atoll-model">Part 3 — Rebuilding the Rocas Atoll model</h2>
 <p>Rocas Atoll is the only atoll in the South Atlantic, a fully protected no-take reserve off north-eastern Brazil. The published model has <strong>28 functional groups</strong>: 16 fish groups, sea birds, turtles, cephalopods, lobsters, two benthic invertebrate groups, corals, zooplankton, phytoplankton, two algal groups, and detritus.</p>
 <p>Figure 2 of the paper shows the whole web, in the balanced 2012 state and under the warmest 2100 projection:</p>
 <div id="fig-web" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="rocas_foodweb_fig2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link thickness is the contribution to diet, vertical position is trophic level. <strong>a)</strong> the balanced 2012 model; <strong>b)</strong> the projected 2100 state under RCP 8.5. Figure 2 from <a href="https://doi.org/10.1007/s10021-021-00691-z">Capitani et al.&nbsp;2022, <em>Ecosystems</em></a>, reproduced here by the first author.
-</figcaption></figure>
+</figcaption>
+</figure>
 </div>
 <p>The inputs below come from the archived model in my repository <a href="https://github.com/leomarameo7/Atoll_Rocas_project"><code>Atoll_Rocas_project</code></a>: the basic estimates and diet matrix that the published Ecopath model was built from.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">D</span> <span class="op">&lt;-</span> <span class="st">"data/"</span></span>
-<span><span class="va">basic</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fread.html">fread</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">D</span>, <span class="st">"rocas_basic_input.csv"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">diet</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fread.html">fread</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">D</span>, <span class="st">"rocas_diet.csv"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span></span>
-<span>  <span class="va">basic</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span><span class="va">Group</span>, <span class="va">Type</span>, `B (t/km2)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">Biomass</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>            `P/B (/yr)` <span class="op">=</span> <span class="va">PB</span>, `Q/B (/yr)` <span class="op">=</span> <span class="va">QB</span>,</span>
-<span>            `EE published` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">EE_published</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>            `BA (t/km2/yr)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">BioAcc</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>  caption <span class="op">=</span> <span class="st">"Basic inputs of the published Rocas Atoll model. Type 0 = consumer, 1 = producer, 2 = detritus."</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> <span class="st">"data/"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>basic <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">paste0</span>(D, <span class="st">"rocas_basic_input.csv"</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>diet  <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">paste0</span>(D, <span class="st">"rocas_diet.csv"</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  basic[, .(Group, Type, <span class="st">`</span><span class="at">B (t/km2)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(Biomass, <span class="dv">3</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">P/B (/yr)</span><span class="st">`</span> <span class="ot">=</span> PB, <span class="st">`</span><span class="at">Q/B (/yr)</span><span class="st">`</span> <span class="ot">=</span> QB,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">EE published</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(EE_published, <span class="dv">3</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">BA (t/km2/yr)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(BioAcc, <span class="dv">3</span>))],</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Basic inputs of the published Rocas Atoll model. Type 0 = consumer, 1 = producer, 2 = detritus."</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Basic inputs of the published Rocas Atoll model. Type 0 = consumer, 1 = producer, 2 = detritus.</caption>
 <colgroup>
@@ -628,7 +687,8 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 <col style="width: 14%">
 <col style="width: 15%">
 </colgroup>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;">Group</th>
 <th style="text-align: right;">Type</th>
 <th style="text-align: right;">B (t/km2)</th>
@@ -636,7 +696,8 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 <th style="text-align: right;">Q/B (/yr)</th>
 <th style="text-align: right;">EE published</th>
 <th style="text-align: right;">BA (t/km2/yr)</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Sea birds</td>
@@ -894,87 +955,96 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 </table>
 </div>
 </div>
-<section id="two-data-problems-worth-naming" class="level3"><h3 class="anchored" data-anchor-id="two-data-problems-worth-naming">Two data problems worth naming</h3>
+<section id="two-data-problems-worth-naming" class="level3">
+<h3 class="anchored" data-anchor-id="two-data-problems-worth-naming">Two data problems worth naming</h3>
 <p>Rebuilding an archived model is never a clean copy, and this one is a good illustration of why:</p>
 <ol type="1">
-<li>
-<strong>The archived diet matrix is rounded to two decimals</strong>, so predator columns sum to 0.99 or 1.05 rather than 1. Rpath requires columns summing to exactly 1, so each column is renormalised.</li>
-<li>
-<strong>The zooplankton column is incomplete</strong> in the archived CSV (it sums to 0.4 and shows zooplankton eating itself). The source spreadsheet gives the intended diet — 0.4 phytoplankton, 0.6 detritus — which is what I use.</li>
+<li><strong>The archived diet matrix is rounded to two decimals</strong>, so predator columns sum to 0.99 or 1.05 rather than 1. Rpath requires columns summing to exactly 1, so each column is renormalised.</li>
+<li><strong>The zooplankton column is incomplete</strong> in the archived CSV (it sums to 0.4 and shows zooplankton eating itself). The source spreadsheet gives the intended diet — 0.4 phytoplankton, 0.6 detritus — which is what I use.</li>
 </ol>
 <p>A third trap is subtler: group 17 is called <strong>“Cryptobenthic reef fishes”</strong> in the diet file but <strong>“Small omnivore fish”</strong> in the basic-input file. Joining the two tables by name silently drops every predation link on that group and produces a negative ecotrophic efficiency. Joining by group number is the fix. This is the kind of error that is invisible unless you check the output against the published values, which is exactly what we do below.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">build_rocas</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">B_thal</span> <span class="op">=</span> <span class="fl">0.20</span>, <span class="va">B_phyto</span> <span class="op">=</span> <span class="fl">0.13</span>, <span class="va">zero_BA</span> <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>                        <span class="va">export_algae</span> <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span></span>
-<span></span>
-<span>  <span class="va">basic</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fread.html">fread</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">D</span>, <span class="st">"rocas_basic_input.csv"</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">diet</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fread.html">fread</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">D</span>, <span class="st">"rocas_diet.csv"</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">basic</span><span class="op">[</span><span class="va">Group</span> <span class="op">==</span> <span class="st">"Thalassoma noronhanum"</span>, <span class="va">Biomass</span> <span class="op">:=</span> <span class="va">B_thal</span><span class="op">]</span></span>
-<span>  <span class="va">basic</span><span class="op">[</span><span class="va">Group</span> <span class="op">==</span> <span class="st">"Phytoplankton"</span>,         <span class="va">Biomass</span> <span class="op">:=</span> <span class="va">B_phyto</span><span class="op">]</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="va">zero_BA</span><span class="op">)</span><span class="op">)</span> <span class="va">basic</span><span class="op">[</span>, <span class="va">BioAcc</span> <span class="op">:=</span> <span class="fl">0</span><span class="op">]</span></span>
-<span></span>
-<span>  <span class="va">groups</span> <span class="op">&lt;-</span> <span class="va">basic</span><span class="op">$</span><span class="va">Group</span>; <span class="va">types</span> <span class="op">&lt;-</span> <span class="va">basic</span><span class="op">$</span><span class="va">Type</span></span>
-<span></span>
-<span>  <span class="co"># prey rows identified by GROUP NUMBER, not by name (see note above)</span></span>
-<span>  <span class="va">dm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">diet</span><span class="op">[</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">26</span><span class="op">]</span><span class="op">)</span>; <span class="va">dm</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">groups</span>, <span class="st">"Import"</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">groups</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">24</span><span class="op">]</span></span>
-<span></span>
-<span>  <span class="va">dm</span><span class="op">[</span>, <span class="st">"Zooplankton"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
-<span>  <span class="va">dm</span><span class="op">[</span><span class="st">"Phytoplankton"</span>, <span class="st">"Zooplankton"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0.4</span></span>
-<span>  <span class="va">dm</span><span class="op">[</span><span class="st">"Detritus"</span>,      <span class="st">"Zooplankton"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0.6</span></span>
-<span>  <span class="va">dm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sweep.html">sweep</a></span><span class="op">(</span><span class="va">dm</span>, <span class="fl">2</span>, <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colSums</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span>, <span class="st">"/"</span><span class="op">)</span>          <span class="co"># published table is rounded</span></span>
-<span></span>
-<span>  <span class="co"># Rocas is a no-take reserve, but Rpath requires &gt;= 1 fleet: add a zero-catch one</span></span>
-<span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://noaa-edab.github.io/Rpath/reference/create.rpath.params.html">create.rpath.params</a></span><span class="op">(</span>group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">groups</span>, <span class="st">"No-take reserve"</span><span class="op">)</span>,</span>
-<span>                           type  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">types</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">pad</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span>, <span class="va">fill</span> <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">fill</span><span class="op">)</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">Biomass</span>  <span class="op">:=</span> <span class="fu">pad</span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">Biomass</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">PB</span>       <span class="op">:=</span> <span class="fu">pad</span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">PB</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">QB</span>       <span class="op">:=</span> <span class="fu">pad</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">Type</span> <span class="op">==</span> <span class="fl">0</span>, <span class="va">basic</span><span class="op">$</span><span class="va">QB</span>, <span class="cn">NA</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">EE</span>       <span class="op">:=</span> <span class="cn">NA_real_</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">ProdCons</span> <span class="op">:=</span> <span class="cn">NA_real_</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">BioAcc</span>   <span class="op">:=</span> <span class="fu">pad</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">Type</span> <span class="op">==</span> <span class="fl">2</span>, <span class="cn">NA</span>, <span class="va">basic</span><span class="op">$</span><span class="va">BioAcc</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">Unassim</span>  <span class="op">:=</span> <span class="fu">pad</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">Type</span> <span class="op">==</span> <span class="fl">0</span>, <span class="fl">0.2</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">Detritus</span> <span class="op">:=</span> <span class="fu">pad</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">Type</span> <span class="op">==</span> <span class="fl">2</span>, <span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span>, <span class="va">`No-take reserve`</span> <span class="op">:=</span> <span class="fl">0</span><span class="op">]</span><span class="op">[</span>, <span class="va">`No-take reserve.disc`</span> <span class="op">:=</span> <span class="fl">0</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">Type</span> <span class="op">==</span> <span class="fl">3</span>, <span class="fu">`:=`</span><span class="op">(</span>`No-take reserve` <span class="op">=</span> <span class="cn">NA</span>, `No-take reserve.disc` <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>                          Detritus <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">]</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="va">export_algae</span><span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="va">p</span><span class="op">$</span><span class="va">model</span><span class="op">[</span><span class="va">Group</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Digenea simplex"</span>, <span class="st">"Other algal turf"</span><span class="op">)</span>, <span class="va">Detritus</span> <span class="op">:=</span> <span class="fl">0</span><span class="op">]</span></span>
-<span></span>
-<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">pred</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span><span class="op">)</span> <span class="va">p</span><span class="op">$</span><span class="va">diet</span><span class="op">[[</span><span class="va">pred</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">dm</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">diet</span><span class="op">$</span><span class="va">Group</span><span class="op">)</span>, <span class="va">pred</span><span class="op">]</span></span>
-<span>  <span class="va">p</span><span class="op">$</span><span class="va">diet</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">diet</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
-<span></span>
-<span>  <span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://noaa-edab.github.io/Rpath/reference/rpath.html">rpath</a></span><span class="op">(</span><span class="va">p</span>, eco.name <span class="op">=</span> <span class="st">"Rocas Atoll"</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">m</span>, <span class="st">"params"</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="va">p</span></span>
-<span>  <span class="va">m</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">rocas0</span> <span class="op">&lt;-</span> <span class="fu">build_rocas</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"groups with EE &gt; 1:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rocas0</span><span class="op">$</span><span class="va">EE</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>build_rocas <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">B_thal =</span> <span class="fl">0.20</span>, <span class="at">B_phyto =</span> <span class="fl">0.13</span>, <span class="at">zero_BA =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">export_algae =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  basic <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">paste0</span>(D, <span class="st">"rocas_basic_input.csv"</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  diet  <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">paste0</span>(D, <span class="st">"rocas_diet.csv"</span>))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  basic[Group <span class="sc">==</span> <span class="st">"Thalassoma noronhanum"</span>, Biomass <span class="sc">:</span><span class="er">=</span> B_thal]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  basic[Group <span class="sc">==</span> <span class="st">"Phytoplankton"</span>,         Biomass <span class="sc">:</span><span class="er">=</span> B_phyto]</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">isTRUE</span>(zero_BA)) basic[, BioAcc <span class="sc">:</span><span class="er">=</span> <span class="dv">0</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  groups <span class="ot">&lt;-</span> basic<span class="sc">$</span>Group; types <span class="ot">&lt;-</span> basic<span class="sc">$</span>Type</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># prey rows identified by GROUP NUMBER, not by name (see note above)</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  dm <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(diet[, <span class="dv">3</span><span class="sc">:</span><span class="dv">26</span>]); dm[<span class="fu">is.na</span>(dm)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames</span>(dm) <span class="ot">&lt;-</span> <span class="fu">c</span>(groups, <span class="st">"Import"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">colnames</span>(dm) <span class="ot">&lt;-</span> groups[<span class="dv">1</span><span class="sc">:</span><span class="dv">24</span>]</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  dm[, <span class="st">"Zooplankton"</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  dm[<span class="st">"Phytoplankton"</span>, <span class="st">"Zooplankton"</span>] <span class="ot">&lt;-</span> <span class="fl">0.4</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  dm[<span class="st">"Detritus"</span>,      <span class="st">"Zooplankton"</span>] <span class="ot">&lt;-</span> <span class="fl">0.6</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  dm <span class="ot">&lt;-</span> <span class="fu">sweep</span>(dm, <span class="dv">2</span>, <span class="fu">colSums</span>(dm), <span class="st">"/"</span>)          <span class="co"># published table is rounded</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rocas is a no-take reserve, but Rpath requires &gt;= 1 fleet: add a zero-catch one</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">create.rpath.params</span>(<span class="at">group =</span> <span class="fu">c</span>(groups, <span class="st">"No-take reserve"</span>),</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>                           <span class="at">type  =</span> <span class="fu">c</span>(types, <span class="dv">3</span>))</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  pad <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">fill =</span> <span class="cn">NA</span>) <span class="fu">c</span>(x, fill)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, Biomass  <span class="sc">:</span><span class="er">=</span> <span class="fu">pad</span>(basic<span class="sc">$</span>Biomass)]</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, PB       <span class="sc">:</span><span class="er">=</span> <span class="fu">pad</span>(basic<span class="sc">$</span>PB)]</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, QB       <span class="sc">:</span><span class="er">=</span> <span class="fu">pad</span>(<span class="fu">ifelse</span>(basic<span class="sc">$</span>Type <span class="sc">==</span> <span class="dv">0</span>, basic<span class="sc">$</span>QB, <span class="cn">NA</span>))]</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, EE       <span class="sc">:</span><span class="er">=</span> <span class="cn">NA_real_</span>]</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, ProdCons <span class="sc">:</span><span class="er">=</span> <span class="cn">NA_real_</span>]</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, BioAcc   <span class="sc">:</span><span class="er">=</span> <span class="fu">pad</span>(<span class="fu">ifelse</span>(basic<span class="sc">$</span>Type <span class="sc">==</span> <span class="dv">2</span>, <span class="cn">NA</span>, basic<span class="sc">$</span>BioAcc))]</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, Unassim  <span class="sc">:</span><span class="er">=</span> <span class="fu">pad</span>(<span class="fu">ifelse</span>(basic<span class="sc">$</span>Type <span class="sc">==</span> <span class="dv">0</span>, <span class="fl">0.2</span>, <span class="dv">0</span>))]</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, Detritus <span class="sc">:</span><span class="er">=</span> <span class="fu">pad</span>(<span class="fu">ifelse</span>(basic<span class="sc">$</span>Type <span class="sc">==</span> <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>))]</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[, <span class="st">`</span><span class="at">No-take reserve</span><span class="st">`</span> <span class="sc">:</span><span class="er">=</span> <span class="dv">0</span>][, <span class="st">`</span><span class="at">No-take reserve.disc</span><span class="st">`</span> <span class="sc">:</span><span class="er">=</span> <span class="dv">0</span>]</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>model[Type <span class="sc">==</span> <span class="dv">3</span>, <span class="st">`</span><span class="at">:=</span><span class="st">`</span>(<span class="st">`</span><span class="at">No-take reserve</span><span class="st">`</span> <span class="ot">=</span> <span class="cn">NA</span>, <span class="st">`</span><span class="at">No-take reserve.disc</span><span class="st">`</span> <span class="ot">=</span> <span class="cn">NA</span>,</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>                          <span class="at">Detritus =</span> <span class="dv">0</span>)]</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">isTRUE</span>(export_algae))</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>    p<span class="sc">$</span>model[Group <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Digenea simplex"</span>, <span class="st">"Other algal turf"</span>), Detritus <span class="sc">:</span><span class="er">=</span> <span class="dv">0</span>]</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (pred <span class="cf">in</span> <span class="fu">colnames</span>(dm)) p<span class="sc">$</span>diet[[pred]] <span class="ot">&lt;-</span> dm[<span class="fu">as.character</span>(p<span class="sc">$</span>diet<span class="sc">$</span>Group), pred]</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>  p<span class="sc">$</span>diet[<span class="fu">is.na</span>(p<span class="sc">$</span>diet)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">rpath</span>(p, <span class="at">eco.name =</span> <span class="st">"Rocas Atoll"</span>)</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">attr</span>(m, <span class="st">"params"</span>) <span class="ot">&lt;-</span> p</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>  m</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>rocas0 <span class="ot">&lt;-</span> <span class="fu">build_rocas</span>()</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"groups with EE &gt; 1:"</span>, <span class="fu">sum</span>(rocas0<span class="sc">$</span>EE[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>] <span class="sc">&gt;</span> <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>groups with EE &gt; 1: 2 </code></pre>
 </div>
 </div>
-</section><section id="does-the-rebuild-reproduce-the-published-model" class="level3"><h3 class="anchored" data-anchor-id="does-the-rebuild-reproduce-the-published-model">Does the rebuild reproduce the published model?</h3>
+</section>
+<section id="does-the-rebuild-reproduce-the-published-model" class="level3">
+<h3 class="anchored" data-anchor-id="does-the-rebuild-reproduce-the-published-model">Does the rebuild reproduce the published model?</h3>
 <p>The published model supplied <span class="math inline">\(B\)</span>, <span class="math inline">\(P/B\)</span> and <span class="math inline">\(Q/B\)</span> and let Ecopath estimate <span class="math inline">\(EE\)</span>. So the honest test is: feed Rpath the same three, and compare the <span class="math inline">\(EE\)</span> it estimates against the published values.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>Group <span class="op">=</span> <span class="va">basic</span><span class="op">$</span><span class="va">Group</span>,</span>
-<span>                  Published <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">EE_published</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>                  Rpath     <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">rocas0</span><span class="op">$</span><span class="va">EE</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">cmp</span><span class="op">[</span>, <span class="va">Difference</span> <span class="op">:=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">Rpath</span> <span class="op">-</span> <span class="va">Published</span>, <span class="fl">3</span><span class="op">)</span><span class="op">]</span></span>
-<span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">cmp</span>, caption <span class="op">=</span> <span class="st">"Ecotrophic efficiency: published model vs this rebuild."</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">data.table</span>(<span class="at">Group =</span> basic<span class="sc">$</span>Group,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Published =</span> <span class="fu">round</span>(basic<span class="sc">$</span>EE_published, <span class="dv">3</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Rpath     =</span> <span class="fu">round</span>(rocas0<span class="sc">$</span>EE[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>], <span class="dv">3</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>cmp[, Difference <span class="sc">:</span><span class="er">=</span> <span class="fu">round</span>(Rpath <span class="sc">-</span> Published, <span class="dv">3</span>)]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(cmp, <span class="at">caption =</span> <span class="st">"Ecotrophic efficiency: published model vs this rebuild."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Ecotrophic efficiency: published model vs this rebuild.</caption>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;">Group</th>
 <th style="text-align: right;">Published</th>
 <th style="text-align: right;">Rpath</th>
 <th style="text-align: right;">Difference</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Sea birds</td>
@@ -1147,38 +1217,51 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 </tbody>
 </table>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"groups matching within 0.02:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">cmp</span><span class="op">$</span><span class="va">Difference</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">0.02</span><span class="op">)</span>, <span class="st">"of 28\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"groups matching within 0.02:"</span>, <span class="fu">sum</span>(<span class="fu">abs</span>(cmp<span class="sc">$</span>Difference) <span class="sc">&lt;</span> <span class="fl">0.02</span>), <span class="st">"of 28</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>groups matching within 0.02: 22 of 28</code></pre>
 </div>
 </div>
 <p>Twenty-two of 28 groups reproduce to within 0.02. The six that do not are traceable to the two data problems above — the patched zooplankton column changes the predation on zooplankton and phytoplankton, and rounding in the diet matrix propagates into the groups with the tightest budgets. Two of them, <em>Thalassoma noronhanum</em> and phytoplankton, come out above 1, so this rebuild is <strong>not balanced</strong> as it stands.</p>
-</section><section id="balancing" class="level3"><h3 class="anchored" data-anchor-id="balancing">Balancing</h3>
+</section>
+<section id="balancing" class="level3">
+<h3 class="anchored" data-anchor-id="balancing">Balancing</h3>
 <p>The classic Ecopath balancing move is to change the fewest inputs you can defend, and say which ones. Both offending groups need slightly more biomass than the rounded diet matrix implies, so I raise those two biomasses and leave the other 26 groups untouched.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rocas</span> <span class="op">&lt;-</span> <span class="fu">build_rocas</span><span class="op">(</span>B_thal <span class="op">=</span> <span class="fl">0.30</span>, B_phyto <span class="op">=</span> <span class="fl">0.17</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"max EE:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">rocas</span><span class="op">$</span><span class="va">EE</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>    <span class="st">"| groups with EE &gt; 1:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">rocas</span><span class="op">$</span><span class="va">EE</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rocas <span class="ot">&lt;-</span> <span class="fu">build_rocas</span>(<span class="at">B_thal =</span> <span class="fl">0.30</span>, <span class="at">B_phyto =</span> <span class="fl">0.17</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"max EE:"</span>, <span class="fu">round</span>(<span class="fu">max</span>(rocas<span class="sc">$</span>EE[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>]), <span class="dv">3</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| groups with EE &gt; 1:"</span>, <span class="fu">sum</span>(rocas<span class="sc">$</span>EE[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>] <span class="sc">&gt;</span> <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>max EE: 0.996 | groups with EE &gt; 1: 0 </code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>Group <span class="op">=</span> <span class="va">basic</span><span class="op">$</span><span class="va">Group</span>,</span>
-<span>             `Trophic level` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">rocas</span><span class="op">$</span><span class="va">TL</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>             `Biomass (t/km2)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">rocas</span><span class="op">$</span><span class="va">Biomass</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>             EE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">rocas</span><span class="op">$</span><span class="va">EE</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">`Trophic level`</span><span class="op">)</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">]</span>,</span>
-<span>  caption <span class="op">=</span> <span class="st">"The ten highest trophic levels in the balanced rebuild."</span></span>
-<span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.table</span>(<span class="at">Group =</span> basic<span class="sc">$</span>Group,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">Trophic level</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(rocas<span class="sc">$</span>TL[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>], <span class="dv">2</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">`</span><span class="at">Biomass (t/km2)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(rocas<span class="sc">$</span>Biomass[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>], <span class="dv">3</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">EE =</span> <span class="fu">round</span>(rocas<span class="sc">$</span>EE[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>], <span class="dv">3</span>))[<span class="fu">order</span>(<span class="sc">-</span><span class="st">`</span><span class="at">Trophic level</span><span class="st">`</span>)][<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>],</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"The ten highest trophic levels in the balanced rebuild."</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>The ten highest trophic levels in the balanced rebuild.</caption>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;">Group</th>
 <th style="text-align: right;">Trophic level</th>
 <th style="text-align: right;">Biomass (t/km2)</th>
 <th style="text-align: right;">EE</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Negaprion brevirostris</td>
@@ -1246,39 +1329,47 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 </div>
 <p>The model is now balanced, and the trophic levels match the published ones closely: lemon sharks and nurse sharks at the top around TL 3.5, the herbivores just above 2, and the algae and detritus at 1.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">nodes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>Group <span class="op">=</span> <span class="va">rocas</span><span class="op">$</span><span class="va">Group</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span>, TL <span class="op">=</span> <span class="va">rocas</span><span class="op">$</span><span class="va">TL</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span>,</span>
-<span>                    B <span class="op">=</span> <span class="va">rocas</span><span class="op">$</span><span class="va">Biomass</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">28</span><span class="op">]</span><span class="op">)</span><span class="op">[</span>, <span class="va">x</span> <span class="op">:=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">.N</span><span class="op">)</span><span class="op">]</span></span>
-<span></span>
-<span><span class="va">dm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">rocas</span>, <span class="st">"params"</span><span class="op">)</span><span class="op">$</span><span class="va">diet</span><span class="op">[</span>, <span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">rocas</span>, <span class="st">"params"</span><span class="op">)</span><span class="op">$</span><span class="va">diet</span><span class="op">$</span><span class="va">Group</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">links</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/rbindlist.html">rbindlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">dm</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">pred</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">v</span> <span class="op">&lt;-</span> <span class="va">dm</span><span class="op">[</span>, <span class="va">pred</span><span class="op">]</span>; <span class="va">v</span> <span class="op">&lt;-</span> <span class="va">v</span><span class="op">[</span><span class="va">v</span> <span class="op">&gt;</span> <span class="fl">0.05</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span> <span class="op">!=</span> <span class="st">"Import"</span><span class="op">]</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span> <span class="kw"><a href="https://rdrr.io/r/base/function.html">return</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>prey <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span>, pred <span class="op">=</span> <span class="va">pred</span>, w <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">links</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">links</span>, <span class="va">nodes</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>prey <span class="op">=</span> <span class="va">Group</span>, x0 <span class="op">=</span> <span class="va">x</span>, y0 <span class="op">=</span> <span class="va">TL</span><span class="op">)</span><span class="op">]</span>, by <span class="op">=</span> <span class="st">"prey"</span><span class="op">)</span></span>
-<span><span class="va">links</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html">merge</a></span><span class="op">(</span><span class="va">links</span>, <span class="va">nodes</span><span class="op">[</span>, <span class="fu">.</span><span class="op">(</span>pred <span class="op">=</span> <span class="va">Group</span>, x1 <span class="op">=</span> <span class="va">x</span>, y1 <span class="op">=</span> <span class="va">TL</span><span class="op">)</span><span class="op">]</span>, by <span class="op">=</span> <span class="st">"pred"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">links</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x0</span>, <span class="va">y0</span>, xend <span class="op">=</span> <span class="va">x1</span>, yend <span class="op">=</span> <span class="va">y1</span>, linewidth <span class="op">=</span> <span class="va">w</span><span class="op">)</span>,</span>
-<span>               colour <span class="op">=</span> <span class="st">"grey65"</span>, alpha <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_linewidth.html">scale_linewidth</a></span><span class="op">(</span>range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">1.6</span><span class="op">)</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">nodes</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">TL</span>, size <span class="op">=</span> <span class="va">B</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"#1d4ed8"</span>, alpha <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_size.html">scale_size_area</a></span><span class="op">(</span>max_size <span class="op">=</span> <span class="fl">13</span>, trans <span class="op">=</span> <span class="st">"sqrt"</span>, name <span class="op">=</span> <span class="st">"Biomass (t/km2)"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">ggrepel</span><span class="fu">::</span><span class="fu"><a href="https://ggrepel.slowkow.com/reference/geom_text_repel.html">geom_text_repel</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">nodes</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">TL</span>, label <span class="op">=</span> <span class="va">Group</span><span class="op">)</span>,</span>
-<span>                           size <span class="op">=</span> <span class="fl">2.7</span>, max.overlaps <span class="op">=</span> <span class="fl">40</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Trophic level"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">11</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> <span class="fu">data.table</span>(<span class="at">Group =</span> rocas<span class="sc">$</span>Group[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>], <span class="at">TL =</span> rocas<span class="sc">$</span>TL[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>],</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">B =</span> rocas<span class="sc">$</span>Biomass[<span class="dv">1</span><span class="sc">:</span><span class="dv">28</span>])[, x <span class="sc">:</span><span class="er">=</span> <span class="fu">seq_len</span>(.N)]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>dm <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">attr</span>(rocas, <span class="st">"params"</span>)<span class="sc">$</span>diet[, <span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(dm) <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="fu">attr</span>(rocas, <span class="st">"params"</span>)<span class="sc">$</span>diet<span class="sc">$</span>Group)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(<span class="fu">lapply</span>(<span class="fu">colnames</span>(dm), <span class="cf">function</span>(pred) {</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> dm[, pred]; v <span class="ot">&lt;-</span> v[v <span class="sc">&gt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> <span class="fu">names</span>(v) <span class="sc">!=</span> <span class="st">"Import"</span>]</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(v)) <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.table</span>(<span class="at">prey =</span> <span class="fu">names</span>(v), <span class="at">pred =</span> pred, <span class="at">w =</span> <span class="fu">as.numeric</span>(v))</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">merge</span>(links, nodes[, .(<span class="at">prey =</span> Group, <span class="at">x0 =</span> x, <span class="at">y0 =</span> TL)], <span class="at">by =</span> <span class="st">"prey"</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>links <span class="ot">&lt;-</span> <span class="fu">merge</span>(links, nodes[, .(<span class="at">pred =</span> Group, <span class="at">x1 =</span> x, <span class="at">y1 =</span> TL)], <span class="at">by =</span> <span class="st">"pred"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="at">data =</span> links, <span class="fu">aes</span>(x0, y0, <span class="at">xend =</span> x1, <span class="at">yend =</span> y1, <span class="at">linewidth =</span> w),</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>               <span class="at">colour =</span> <span class="st">"grey65"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linewidth</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">1.6</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> nodes, <span class="fu">aes</span>(x, TL, <span class="at">size =</span> B), <span class="at">colour =</span> <span class="st">"#1d4ed8"</span>, <span class="at">alpha =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_area</span>(<span class="at">max_size =</span> <span class="dv">13</span>, <span class="at">trans =</span> <span class="st">"sqrt"</span>, <span class="at">name =</span> <span class="st">"Biomass (t/km2)"</span>) <span class="sc">+</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  ggrepel<span class="sc">::</span><span class="fu">geom_text_repel</span>(<span class="at">data =</span> nodes, <span class="fu">aes</span>(x, TL, <span class="at">label =</span> Group),</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>                           <span class="at">size =</span> <span class="fl">2.7</span>, <span class="at">max.overlaps =</span> <span class="dv">40</span>) <span class="sc">+</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Trophic level"</span>) <span class="sc">+</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Ecopath_with_Ecosim_files/figure-html/webplot-1.png" class="img-fluid figure-img" width="912"></p>
-<figcaption>The balanced rebuild: every group at its estimated trophic level, sized by biomass, with diet links above 5% drawn. Compare with Figure 2a above.</figcaption></figure>
+<figure class="figure">
+<p><img src="Ecopath_with_Ecosim_files/figure-html/webplot-1.png" class="img-fluid figure-img" width="912"></p>
+<figcaption>The balanced rebuild: every group at its estimated trophic level, sized by biomass, with diet links above 5% drawn. Compare with Figure 2a above.</figcaption>
+</figure>
 </div>
 </div>
 </div>
-</section></section><section id="part-4-ecosim-under-warming" class="level2"><h2 class="anchored" data-anchor-id="part-4-ecosim-under-warming">Part 4 — Ecosim under warming</h2>
+</section>
+</section>
+<section id="part-4-ecosim-under-warming" class="level2">
+<h2 class="anchored" data-anchor-id="part-4-ecosim-under-warming">Part 4 — Ecosim under warming</h2>
 <p>Two changes are needed before the model can be run forward.</p>
 <p><strong>Biomass accumulation is switched off.</strong> The Ecopath snapshot records non-zero <span class="math inline">\(BA\)</span> for several groups, meaning the system was not in steady state in 2012. Carried into Ecosim, those trends compound for 89 years and the model runs away. A stationary baseline is the standard starting point for scenario work.</p>
 <p><strong>Unconsumed algal production is exported rather than sent to detritus.</strong> This is the interesting one. The two algal groups have very high turnover (<span class="math inline">\(P/B\)</span> of 274 and 323 per year) and almost nothing eats them (<span class="math inline">\(EE &lt; 0.001\)</span>), so their unconsumed production is enormous — around <span class="math inline">\(2.6 \times 10^5\)</span> t/km²/yr for turf alone. Ecopath does not mind, because the surplus simply leaves the system. Ecosim does mind: routed into a detritus pool of 1 t/km², it floods the pool, the detritivores explode on it, and the whole web follows. Routing that surplus out of the system instead — biologically, turf production washing off an oceanic atoll — gives a stable baseline.</p>
@@ -1288,7 +1379,7 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>The cost of that choice
+The cost of that choice
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1296,40 +1387,48 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">rocas_sim</span> <span class="op">&lt;-</span> <span class="fu">build_rocas</span><span class="op">(</span>B_thal <span class="op">=</span> <span class="fl">0.30</span>, B_phyto <span class="op">=</span> <span class="fl">0.17</span>,</span>
-<span>                         zero_BA <span class="op">=</span> <span class="cn">TRUE</span>, export_algae <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>rocas_sim <span class="ot">&lt;-</span> <span class="fu">build_rocas</span>(<span class="at">B_thal =</span> <span class="fl">0.30</span>, <span class="at">B_phyto =</span> <span class="fl">0.17</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">zero_BA =</span> <span class="cn">TRUE</span>, <span class="at">export_algae =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<section id="the-temperature-forcing" class="level3"><h3 class="anchored" data-anchor-id="the-temperature-forcing">The temperature forcing</h3>
+<section id="the-temperature-forcing" class="level3">
+<h3 class="anchored" data-anchor-id="the-temperature-forcing">The temperature forcing</h3>
 <p>Each group gets a thermal performance curve built from its observed thermal range — the 10th percentile, optimum, and 90th percentile of the temperatures at which it occurs, taken from the paper’s compilation. Performance is Gaussian around the optimum, scaled so that it halves at the 10th and 90th percentiles, and it multiplies the group’s <strong>search rate</strong>, so a group pushed past its optimum forages less effectively.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">therm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fread.html">fread</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">D</span>, <span class="st">"rocas_thermal_ranges.csv"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">therm</span><span class="op">[</span>, <span class="va">Species</span> <span class="op">:=</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fifelse.html">fifelse</a></span><span class="op">(</span><span class="va">Species</span> <span class="op">==</span> <span class="st">"Benthic macroinvert."</span>, <span class="st">"Benthic macroinvertebrates"</span>,</span>
-<span>              <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fifelse.html">fifelse</a></span><span class="op">(</span><span class="va">Species</span> <span class="op">==</span> <span class="st">"Benthic microinvert."</span>, <span class="st">"Benthic microinvertebrates"</span>,</span>
-<span>              <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fifelse.html">fifelse</a></span><span class="op">(</span><span class="va">Species</span> <span class="op">==</span> <span class="st">"Cryptobenthic reef fishes"</span>, <span class="st">"Small omnivore fish"</span>,</span>
-<span>              <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fifelse.html">fifelse</a></span><span class="op">(</span><span class="va">Species</span> <span class="op">==</span> <span class="st">"Algal turf"</span>, <span class="st">"Other algal turf"</span>, <span class="va">Species</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="va">tw</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/dcast.data.table.html">dcast</a></span><span class="op">(</span><span class="va">therm</span>, <span class="va">Species</span> <span class="op">~</span> <span class="va">class</span>, value.var <span class="op">=</span> <span class="st">"temperature"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">thermal_mult</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">Temp</span>, <span class="va">opt</span>, <span class="va">p10</span>, <span class="va">p90</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">sL</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="op">(</span><span class="va">opt</span> <span class="op">-</span> <span class="va">p10</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1.1774</span>, <span class="fl">0.5</span><span class="op">)</span>   <span class="co"># 1.1774 sigma -&gt; performance = 0.5</span></span>
-<span>  <span class="va">sR</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="op">(</span><span class="va">p90</span> <span class="op">-</span> <span class="va">opt</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1.1774</span>, <span class="fl">0.5</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> <span class="op">(</span><span class="op">(</span><span class="va">Temp</span> <span class="op">-</span> <span class="va">opt</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">Temp</span> <span class="op">&lt;</span> <span class="va">opt</span>, <span class="va">sL</span>, <span class="va">sR</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">sst</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/fread.html">fread</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="va">D</span>, <span class="st">"rocas_sst_rcp.csv"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/setattr.html">setnames</a></span><span class="op">(</span><span class="va">sst</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Year"</span>, <span class="st">"RCP2.6"</span>, <span class="st">"RCP4.5"</span>, <span class="st">"RCP8.5"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">sst</span><span class="op">[</span><span class="va">Year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2012</span>, <span class="fl">2050</span>, <span class="fl">2100</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>             caption <span class="op">=</span> <span class="st">"Projected sea surface temperature at Rocas Atoll (deg C)."</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>therm <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">paste0</span>(D, <span class="st">"rocas_thermal_ranges.csv"</span>))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>therm[, Species <span class="sc">:</span><span class="er">=</span> <span class="fu">fifelse</span>(Species <span class="sc">==</span> <span class="st">"Benthic macroinvert."</span>, <span class="st">"Benthic macroinvertebrates"</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>              <span class="fu">fifelse</span>(Species <span class="sc">==</span> <span class="st">"Benthic microinvert."</span>, <span class="st">"Benthic microinvertebrates"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>              <span class="fu">fifelse</span>(Species <span class="sc">==</span> <span class="st">"Cryptobenthic reef fishes"</span>, <span class="st">"Small omnivore fish"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">fifelse</span>(Species <span class="sc">==</span> <span class="st">"Algal turf"</span>, <span class="st">"Other algal turf"</span>, Species))))]</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>tw <span class="ot">&lt;-</span> <span class="fu">dcast</span>(therm, Species <span class="sc">~</span> class, <span class="at">value.var =</span> <span class="st">"temperature"</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>thermal_mult <span class="ot">&lt;-</span> <span class="cf">function</span>(Temp, opt, p10, p90) {</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  sL <span class="ot">&lt;-</span> <span class="fu">pmax</span>((opt <span class="sc">-</span> p10) <span class="sc">/</span> <span class="fl">1.1774</span>, <span class="fl">0.5</span>)   <span class="co"># 1.1774 sigma -&gt; performance = 0.5</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  sR <span class="ot">&lt;-</span> <span class="fu">pmax</span>((p90 <span class="sc">-</span> opt) <span class="sc">/</span> <span class="fl">1.1774</span>, <span class="fl">0.5</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> ((Temp <span class="sc">-</span> opt) <span class="sc">/</span> <span class="fu">ifelse</span>(Temp <span class="sc">&lt;</span> opt, sL, sR))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>sst <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="fu">paste0</span>(D, <span class="st">"rocas_sst_rcp.csv"</span>))</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">setnames</span>(sst, <span class="fu">c</span>(<span class="st">"Year"</span>, <span class="st">"RCP2.6"</span>, <span class="st">"RCP4.5"</span>, <span class="st">"RCP8.5"</span>))</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(sst[Year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2012</span>, <span class="dv">2050</span>, <span class="dv">2100</span>)],</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Projected sea surface temperature at Rocas Atoll (deg C)."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Projected sea surface temperature at Rocas Atoll (deg C).</caption>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: right;">Year</th>
 <th style="text-align: right;">RCP2.6</th>
 <th style="text-align: right;">RCP4.5</th>
 <th style="text-align: right;">RCP8.5</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">2012</td>
@@ -1354,86 +1453,105 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">run_scenario</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span>, <span class="va">scen</span> <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html">attr</a></span><span class="op">(</span><span class="va">m</span>, <span class="st">"params"</span><span class="op">)</span></span>
-<span>  <span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://noaa-edab.github.io/Rpath/reference/rsim.scenario.html">rsim.scenario</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">p</span>, years <span class="op">=</span> <span class="va">sst</span><span class="op">$</span><span class="va">Year</span><span class="op">)</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html">is.null</a></span><span class="op">(</span><span class="va">scen</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">Tm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="va">sst</span><span class="op">[[</span><span class="va">scen</span><span class="op">]</span><span class="op">]</span>, each <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
-<span>    <span class="kw">for</span> <span class="op">(</span><span class="va">g</span> <span class="kw">in</span> <span class="va">tw</span><span class="op">$</span><span class="va">Species</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="va">g</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">forcing</span><span class="op">$</span><span class="va">ForcedSearch</span><span class="op">)</span><span class="op">)</span> <span class="kw">next</span></span>
-<span>      <span class="va">row</span> <span class="op">&lt;-</span> <span class="va">tw</span><span class="op">[</span><span class="va">Species</span> <span class="op">==</span> <span class="va">g</span><span class="op">]</span></span>
-<span>      <span class="va">f</span> <span class="op">&lt;-</span> <span class="fu">thermal_mult</span><span class="op">(</span><span class="va">Tm</span>, <span class="va">row</span><span class="op">$</span><span class="va">opti</span>, <span class="va">row</span><span class="op">$</span><span class="va">perc10</span>, <span class="va">row</span><span class="op">$</span><span class="va">perc90</span><span class="op">)</span></span>
-<span>      <span class="va">f</span> <span class="op">&lt;-</span> <span class="va">f</span> <span class="op">/</span> <span class="va">f</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>                                   <span class="co"># relative to 2012</span></span>
-<span>      <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">forcing</span><span class="op">$</span><span class="va">ForcedSearch</span><span class="op">)</span></span>
-<span>      <span class="va">s</span><span class="op">$</span><span class="va">forcing</span><span class="op">$</span><span class="va">ForcedSearch</span><span class="op">[</span>, <span class="va">g</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">f</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">f</span>, <span class="fl">1</span><span class="op">)</span>, <span class="va">n</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="va">n</span><span class="op">]</span></span>
-<span>    <span class="op">}</span></span>
-<span>  <span class="op">}</span></span>
-<span>  <span class="fu"><a href="https://noaa-edab.github.io/Rpath/reference/rsim.run.html">rsim.run</a></span><span class="op">(</span><span class="va">s</span>, method <span class="op">=</span> <span class="st">"RK4"</span>, years <span class="op">=</span> <span class="va">sst</span><span class="op">$</span><span class="va">Year</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">runs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>Baseline <span class="op">=</span> <span class="fu">run_scenario</span><span class="op">(</span><span class="va">rocas_sim</span>, <span class="cn">NULL</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">sc</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"RCP2.6"</span>, <span class="st">"RCP4.5"</span>, <span class="st">"RCP8.5"</span><span class="op">)</span><span class="op">)</span> <span class="va">runs</span><span class="op">[[</span><span class="va">sc</span><span class="op">]</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu">run_scenario</span><span class="op">(</span><span class="va">rocas_sim</span>, <span class="va">sc</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>run_scenario <span class="ot">&lt;-</span> <span class="cf">function</span>(m, <span class="at">scen =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">attr</span>(m, <span class="st">"params"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">rsim.scenario</span>(m, p, <span class="at">years =</span> sst<span class="sc">$</span>Year)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(scen)) {</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    Tm <span class="ot">&lt;-</span> <span class="fu">rep</span>(sst[[scen]], <span class="at">each =</span> <span class="dv">12</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (g <span class="cf">in</span> tw<span class="sc">$</span>Species) {</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="sc">!</span>g <span class="sc">%in%</span> <span class="fu">colnames</span>(s<span class="sc">$</span>forcing<span class="sc">$</span>ForcedSearch)) <span class="cf">next</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>      row <span class="ot">&lt;-</span> tw[Species <span class="sc">==</span> g]</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>      f <span class="ot">&lt;-</span> <span class="fu">thermal_mult</span>(Tm, row<span class="sc">$</span>opti, row<span class="sc">$</span>perc10, row<span class="sc">$</span>perc90)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>      f <span class="ot">&lt;-</span> f <span class="sc">/</span> f[<span class="dv">1</span>]                                   <span class="co"># relative to 2012</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>      n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(s<span class="sc">$</span>forcing<span class="sc">$</span>ForcedSearch)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>      s<span class="sc">$</span>forcing<span class="sc">$</span>ForcedSearch[, g] <span class="ot">&lt;-</span> <span class="fu">c</span>(f, <span class="fu">rep</span>(<span class="fu">tail</span>(f, <span class="dv">1</span>), n))[<span class="dv">1</span><span class="sc">:</span>n]</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rsim.run</span>(s, <span class="at">method =</span> <span class="st">"RK4"</span>, <span class="at">years =</span> sst<span class="sc">$</span>Year)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>runs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Baseline =</span> <span class="fu">run_scenario</span>(rocas_sim, <span class="cn">NULL</span>))</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (sc <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"RCP2.6"</span>, <span class="st">"RCP4.5"</span>, <span class="st">"RCP8.5"</span>)) runs[[sc]] <span class="ot">&lt;-</span> <span class="fu">run_scenario</span>(rocas_sim, sc)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-</section><section id="is-the-baseline-stationary" class="level3"><h3 class="anchored" data-anchor-id="is-the-baseline-stationary">Is the baseline stationary?</h3>
+</section>
+<section id="is-the-baseline-stationary" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-baseline-stationary">Is the baseline stationary?</h3>
 <p>Before believing any scenario, check that the unforced run stays put. If the baseline drifts, every “effect” you measure is partly just drift.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fish</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Negaprion brevirostris"</span>,<span class="st">"Ginglymostoma cirratum"</span>,<span class="st">"Lutjanus jocu"</span>,</span>
-<span>          <span class="st">"Cephalopholis fulva"</span>,<span class="st">"Carangidae"</span>,<span class="st">"Acanthurus spp."</span>,<span class="st">"Stegastes rocasensis"</span>,</span>
-<span>          <span class="st">"Thalassoma noronhanum"</span>,<span class="st">"Abudefduf saxatilis"</span>,<span class="st">"Sparisoma spp."</span>,</span>
-<span>          <span class="st">"Melichthys niger"</span>,<span class="st">"Kyphosus spp."</span>,<span class="st">"Mulloidichthys martinicus"</span>,</span>
-<span>          <span class="st">"Holocentrus adscensionis"</span>,<span class="st">"Haemulidae"</span>,<span class="st">"Small omnivore fish"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">tot_fish</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">r</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">rowSums</a></span><span class="op">(</span><span class="va">r</span><span class="op">$</span><span class="va">out_Biomass</span><span class="op">[</span>, <span class="va">fish</span>, drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="va">b0</span> <span class="op">&lt;-</span> <span class="fu">tot_fish</span><span class="op">(</span><span class="va">runs</span><span class="op">$</span><span class="va">Baseline</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"baseline total fish biomass: %.2f t/km2 (2012) -&gt; %.2f t/km2 (2100), %+.1f%%\n"</span>,</span>
-<span>            <span class="va">b0</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">b0</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">b0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="va">b0</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fish <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Negaprion brevirostris"</span>,<span class="st">"Ginglymostoma cirratum"</span>,<span class="st">"Lutjanus jocu"</span>,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Cephalopholis fulva"</span>,<span class="st">"Carangidae"</span>,<span class="st">"Acanthurus spp."</span>,<span class="st">"Stegastes rocasensis"</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Thalassoma noronhanum"</span>,<span class="st">"Abudefduf saxatilis"</span>,<span class="st">"Sparisoma spp."</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Melichthys niger"</span>,<span class="st">"Kyphosus spp."</span>,<span class="st">"Mulloidichthys martinicus"</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Holocentrus adscensionis"</span>,<span class="st">"Haemulidae"</span>,<span class="st">"Small omnivore fish"</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>tot_fish <span class="ot">&lt;-</span> <span class="cf">function</span>(r) <span class="fu">rowSums</span>(r<span class="sc">$</span>out_Biomass[, fish, <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>b0 <span class="ot">&lt;-</span> <span class="fu">tot_fish</span>(runs<span class="sc">$</span>Baseline)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">"baseline total fish biomass: %.2f t/km2 (2012) -&gt; %.2f t/km2 (2100), %+.1f%%</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>            b0[<span class="dv">1</span>], <span class="fu">tail</span>(b0, <span class="dv">1</span>), <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">tail</span>(b0, <span class="dv">1</span>) <span class="sc">/</span> b0[<span class="dv">1</span>] <span class="sc">-</span> <span class="dv">1</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
 <pre><code>baseline total fish biomass: 24.27 t/km2 (2012) -&gt; 24.12 t/km2 (2100), -0.6%</code></pre>
 </div>
 </div>
 <p>The unforced run moves by well under one percent over 89 years, so the baseline is stationary and anything we see under forcing is the forcing.</p>
-</section><section id="results" class="level3"><h3 class="anchored" data-anchor-id="results">Results</h3>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results">Results</h3>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">dt</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/rbindlist.html">rbindlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">runs</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, <span class="kw">function</span><span class="op">(</span><span class="va">sc</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>Year <span class="op">=</span> <span class="va">sst</span><span class="op">$</span><span class="va">Year</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">+</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_along</a></span><span class="op">(</span><span class="va">b0</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="fl">12</span>,</span>
-<span>             Scenario <span class="op">=</span> <span class="va">sc</span>,</span>
-<span>             Relative <span class="op">=</span> <span class="fu">tot_fish</span><span class="op">(</span><span class="va">runs</span><span class="op">[[</span><span class="va">sc</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="va">b0</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">dt</span><span class="op">[</span><span class="va">Year</span> <span class="op">&lt;=</span> <span class="fl">2100</span><span class="op">]</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span><span class="va">Year</span>, <span class="va">Relative</span>, colour <span class="op">=</span> <span class="va">Scenario</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="fl">2</span>, colour <span class="op">=</span> <span class="st">"grey50"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"RCP2.6"</span> <span class="op">=</span> <span class="st">"#2c7fb8"</span>, <span class="st">"RCP4.5"</span> <span class="op">=</span> <span class="st">"#e6a419"</span>,</span>
-<span>                                 <span class="st">"RCP8.5"</span> <span class="op">=</span> <span class="st">"#c0392b"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/percent_format.html">percent</a></span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>y <span class="op">=</span> <span class="st">"Total fish biomass\n(relative to baseline)"</span>, x <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span>, legend.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dt <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(<span class="fu">lapply</span>(<span class="fu">names</span>(runs)[<span class="sc">-</span><span class="dv">1</span>], <span class="cf">function</span>(sc) {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.table</span>(<span class="at">Year =</span> sst<span class="sc">$</span>Year[<span class="dv">1</span>] <span class="sc">+</span> (<span class="fu">seq_along</span>(b0) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">12</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">Scenario =</span> sc,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">Relative =</span> <span class="fu">tot_fish</span>(runs[[sc]]) <span class="sc">/</span> b0)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(dt[Year <span class="sc">&lt;=</span> <span class="dv">2100</span>], <span class="fu">aes</span>(Year, Relative, <span class="at">colour =</span> Scenario)) <span class="sc">+</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"RCP2.6"</span> <span class="ot">=</span> <span class="st">"#2c7fb8"</span>, <span class="st">"RCP4.5"</span> <span class="ot">=</span> <span class="st">"#e6a419"</span>,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                                 <span class="st">"RCP8.5"</span> <span class="ot">=</span> <span class="st">"#c0392b"</span>)) <span class="sc">+</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Total fish biomass</span><span class="sc">\n</span><span class="st">(relative to baseline)"</span>, <span class="at">x =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="Ecopath_with_Ecosim_files/figure-html/results-plot-1.png" class="img-fluid figure-img" width="768"></p>
-<figcaption>Total fish biomass under each warming scenario, relative to the unforced baseline in the same year.</figcaption></figure>
+<figure class="figure">
+<p><img src="Ecopath_with_Ecosim_files/figure-html/results-plot-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Total fish biomass under each warming scenario, relative to the unforced baseline in the same year.</figcaption>
+</figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">end</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">b0</span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>Scenario <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">runs</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>,</span>
-<span>                  `SST 2100 (deg C)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html">unlist</a></span><span class="op">(</span><span class="va">sst</span><span class="op">[</span><span class="va">.N</span>, <span class="fu">.</span><span class="op">(</span><span class="va">RCP2.6</span>, <span class="va">RCP4.5</span>, <span class="va">RCP8.5</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, <span class="fl">2</span><span class="op">)</span>,</span>
-<span>                  `Total fish vs baseline` <span class="op">=</span></span>
-<span>                    <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"%+.1f%%"</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">runs</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>,</span>
-<span>                            <span class="kw">function</span><span class="op">(</span><span class="va">sc</span><span class="op">)</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fu">tot_fish</span><span class="op">(</span><span class="va">runs</span><span class="op">[[</span><span class="va">sc</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">[</span><span class="va">end</span><span class="op">]</span> <span class="op">/</span> <span class="va">b0</span><span class="op">[</span><span class="va">end</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="va">res</span>, caption <span class="op">=</span> <span class="st">"Total fish biomass in 2100 relative to the unforced baseline."</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>end <span class="ot">&lt;-</span> <span class="fu">length</span>(b0)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">data.table</span>(<span class="at">Scenario =</span> <span class="fu">names</span>(runs)[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                  <span class="st">`</span><span class="at">SST 2100 (deg C)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">unlist</span>(sst[.N, .(RCP2<span class="fl">.6</span>, RCP4<span class="fl">.5</span>, RCP8<span class="fl">.5</span>)]), <span class="dv">2</span>),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                  <span class="st">`</span><span class="at">Total fish vs baseline</span><span class="st">`</span> <span class="ot">=</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                    <span class="fu">sprintf</span>(<span class="st">"%+.1f%%"</span>, <span class="fu">sapply</span>(<span class="fu">names</span>(runs)[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                            <span class="cf">function</span>(sc) <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">tot_fish</span>(runs[[sc]])[end] <span class="sc">/</span> b0[end] <span class="sc">-</span> <span class="dv">1</span>))))</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(res, <span class="at">caption =</span> <span class="st">"Total fish biomass in 2100 relative to the unforced baseline."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Total fish biomass in 2100 relative to the unforced baseline.</caption>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;">Scenario</th>
 <th style="text-align: right;">SST 2100 (deg C)</th>
 <th style="text-align: left;">Total fish vs baseline</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">RCP2.6</td>
@@ -1455,20 +1573,27 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 </div>
 </div>
 <p>Under RCP 2.6 the fish community loses around a tenth of its biomass, and under RCP 4.5 about half. The direction matches the published conclusion — warming simplifies this reef and takes biomass out of it — even though the magnitudes are not directly comparable, for the reasons in the warning above.</p>
-</section><section id="where-the-model-stops-being-believable" class="level3"><h3 class="anchored" data-anchor-id="where-the-model-stops-being-believable">Where the model stops being believable</h3>
+</section>
+<section id="where-the-model-stops-being-believable" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-model-stops-being-believable">Where the model stops being believable</h3>
 <p>RCP 8.5 does not continue the pattern. It reports an <em>increase</em>, and the group-level results show why.</p>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">ratio85</span> <span class="op">&lt;-</span> <span class="va">runs</span><span class="op">$</span><span class="va">RCP8.5</span><span class="op">$</span><span class="va">out_Biomass</span><span class="op">[</span><span class="va">end</span>, <span class="va">fish</span><span class="op">]</span> <span class="op">/</span> <span class="va">runs</span><span class="op">$</span><span class="va">Baseline</span><span class="op">$</span><span class="va">out_Biomass</span><span class="op">[</span><span class="va">end</span>, <span class="va">fish</span><span class="op">]</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/data.table.html">data.table</a></span><span class="op">(</span>Group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">ratio85</span><span class="op">)</span>,</span>
-<span>                        `x baseline in 2100` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">ratio85</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">`x baseline in 2100`</span><span class="op">)</span><span class="op">]</span>,</span>
-<span>             caption <span class="op">=</span> <span class="st">"Fish groups under RCP 8.5, relative to baseline."</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ratio85 <span class="ot">&lt;-</span> runs<span class="sc">$</span>RCP8<span class="fl">.5</span><span class="sc">$</span>out_Biomass[end, fish] <span class="sc">/</span> runs<span class="sc">$</span>Baseline<span class="sc">$</span>out_Biomass[end, fish]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.table</span>(<span class="at">Group =</span> <span class="fu">names</span>(ratio85),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>                        <span class="st">`</span><span class="at">x baseline in 2100</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(ratio85), <span class="dv">3</span>))[<span class="fu">order</span>(<span class="sc">-</span><span class="st">`</span><span class="at">x baseline in 2100</span><span class="st">`</span>)],</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Fish groups under RCP 8.5, relative to baseline."</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <caption>Fish groups under RCP 8.5, relative to baseline.</caption>
-<thead><tr class="header">
+<thead>
+<tr class="header">
 <th style="text-align: left;">Group</th>
 <th style="text-align: right;">x baseline in 2100</th>
-</tr></thead>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Carangidae</td>
@@ -1545,7 +1670,7 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>The lesson
+The lesson
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1553,15 +1678,19 @@ Figure&nbsp;1: The Rocas Atoll food web as modelled. Node size is biomass, link 
 <p>This is why the published study fitted vulnerabilities to observed time series, ran Monte Carlo trials over the input parameters to propagate uncertainty, and reported changes by trophic guild rather than headline totals. A single deterministic run, as here, is a teaching device, not evidence.</p>
 </div>
 </div>
-</section></section><section id="what-to-take-from-this" class="level2"><h2 class="anchored" data-anchor-id="what-to-take-from-this">What to take from this</h2>
+</section>
+</section>
+<section id="what-to-take-from-this" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-take-from-this">What to take from this</h2>
 <ul>
 <li><strong>Ecopath is a snapshot, Ecosim makes it move, and the balance criterion <span class="math inline">\(EE \le 1\)</span> is the whole discipline of the method.</strong></li>
-<li>
-<strong>Rpath puts the same equations under version control.</strong> Everything above is a script; anyone can rerun it and get these numbers, including the awkward ones.</li>
-<li>
-<strong>Archiving inputs is not the same as archiving a model.</strong> My own repository has the biomasses, the diets and the thermal ranges, and it still took a patched zooplankton column, a renormalised diet matrix, a group matched by number instead of name, and a decision about algal detritus to get from those files back to a runnable model. The fitted vulnerabilities, which are what make the published Ecosim projections reproducible, are not fully in there. If you publish an EwE model, archive the scenario, not just the tables.</li>
-</ul></section><section id="references" class="level2"><h2 class="anchored" data-anchor-id="references">References</h2>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<li><strong>Rpath puts the same equations under version control.</strong> Everything above is a script; anyone can rerun it and get these numbers, including the awkward ones.</li>
+<li><strong>Archiving inputs is not the same as archiving a model.</strong> My own repository has the biomasses, the diets and the thermal ranges, and it still took a patched zooplankton column, a renormalised diet matrix, a group matched by number instead of name, and a decision about algal detritus to get from those files back to a runnable model. The fitted vulnerabilities, which are what make the published Ecosim projections reproducible, are not fully in there. If you publish an EwE model, archive the scenario, not just the tables.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-rpath" class="csl-entry" role="listitem">
 Aydin, Kerim, Sean Lucey, Sarah Gaichas, Sarah Weisberg, and Andy Whitehouse. 2026. <em>Rpath: R Implementation of Ecopath with Ecosim</em>. <a href="https://github.com/NOAA-EDAB/Rpath">https://github.com/NOAA-EDAB/Rpath</a>.
 </div>
@@ -1585,8 +1714,12 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
 
 <!-- -->
 
-</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><!-- Home page profile photo is pinned to the upper-left corner via
-     img.about-image[src="docs/media/LC.jpeg"] in styles.scss. No script needed. --><script id="quarto-html-after-body" type="application/javascript">
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!-- Home page profile photo is pinned to the upper-left corner via
+     img.about-image[src="docs/media/LC.jpeg"] in styles.scss. No script needed. -->
+<script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -1650,14 +1783,13 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1691,16 +1823,16 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2049,7 +2181,9 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
       }
     }
   });
-  </script><nav class="page-navigation column-body"><div class="nav-page nav-page-previous">
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
       <a href="../../notebooks/seewandell/GP_workbook.html" class="pagination-link" aria-label="Gaussian Processes">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Gaussian Processes</span>
       </a>          
@@ -2060,7 +2194,7 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<div class="sourceCode" id="cb21" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Ecopath with Ecosim, and its R counterpart Rpath"</span></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Leonardo Capitani"</span></span>
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "08/11/2026"</span></span>
@@ -2437,10 +2571,11 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
 <span id="cb21-375"><a href="#cb21-375" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
 <span id="cb21-376"><a href="#cb21-376" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-377"><a href="#cb21-377" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb21-378"><a href="#cb21-378" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb21-378"><a href="#cb21-378" aria-hidden="true" tabindex="-1"></a>:::</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
-<footer class="footer"><div class="nav-footer">
+<footer class="footer">
+  <div class="nav-footer">
     <div class="nav-footer-left">
 <p>This website is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attributions 4.0 International License</a></p>
 </div>   
@@ -2452,6 +2587,8 @@ Walters, Carl, Villy Christensen, and Daniel Pauly. 1997. <span>“Structuring D
 </div>
   </div>
 </footer>
+
+
 
 
 </body></html>
